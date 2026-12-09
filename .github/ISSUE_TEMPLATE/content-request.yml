@@ -1,0 +1,24 @@
+name: New topic or sheet
+description: Suggest a missing technique, section or whole new sheet
+labels: ["content"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: Polars cheat sheet, or "Optuna pruning" in the Boosting sheet
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs here
+      description: What do you keep looking up that this would answer?
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to write it myself
