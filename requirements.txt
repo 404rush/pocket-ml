@@ -1,0 +1,18 @@
+# Libraries used by the cheat sheets (and by tests/run_sheets.py).
+# The website itself needs nothing: it is a single static index.html.
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.7
+scipy>=1.17
+statsmodels>=0.15
+matplotlib>=3.9
+seaborn>=0.13
+imbalanced-learn>=0.12
+xgboost>=2.1
+lightgbm>=4.3
+catboost>=1.2
+shap>=0.46
+umap-learn>=0.5
+missingno>=0.5
+openpyxl>=3.1
+pyarrow>=15
