@@ -1,0 +1,32 @@
+name: Wrong or outdated snippet
+description: A code block errors, warns, or gives the wrong result
+labels: ["bug", "content"]
+body:
+  - type: input
+    id: sheet
+    attributes:
+      label: Sheet and section
+      description: Paste the link to the section if you can (for example https://pocket-ml.vercel.app/#/pandas/groupby).
+      placeholder: Pandas > GroupBy
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong
+      description: The error or warning message, or what's incorrect about the result.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional. The corrected code, if you know it.
+      render: python
+  - type: input
+    id: versions
+    attributes:
+      label: Library versions
+      description: Run `pip show <library>` for the library involved.
+      placeholder: pandas 3.1.2, Python 3.13

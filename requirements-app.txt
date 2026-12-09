@@ -1,0 +1,2 @@
+# Only for app.py, the optional Gradio viewer
+gradio>=6.0

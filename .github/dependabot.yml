@@ -1,0 +1,13 @@
+# Keeps the CI actions and the libraries the sheets are tested against up to date.
+# A failing weekly test run is the signal that a sheet needs updating.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5

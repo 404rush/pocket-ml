@@ -1,0 +1,13 @@
+# Only the static site is deployed: index.html, 404.html, site.webmanifest,
+# robots.txt, cheatsheets/, assets/brand/ and LICENSE.
+# The Python files below would otherwise make Vercel try to build a Python app.
+app.py
+requirements*.txt
+tests/
+scripts/
+.github/
+assets/screenshots/
+assets/demo.gif
+assets/brand/banner.html
+*.md
+!cheatsheets/*.md

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<!--
+  Pocket ML: Python ML cheat sheets that actually run
+  Made by Arush Giri (rush) ﹏𓊝﹏
+  MIT License.
+-->
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket ML: Python ML cheat sheets</title>
+  <meta name="claude:search" content="Pocket ML, a searchable reference site of sixteen Python ML cheat sheets, from NumPy, pandas and scikit-learn to time series, NLP, Keras and PyTorch. Readers browse sheets by group, search every section, and copy tested code snippets. Clean documentation layout with a sidebar, an on-this-page outline and light and dark themes, like a developer docs site." />
+  <meta name="description" content="Sixteen Python ML cheat sheets, from NumPy and pandas to PyTorch. Every code block runs as written, and a weekly test re-runs all of them on the newest library versions. Each sheet ends with the mistakes people tend to make." />
+  <meta name="author" content="rush" />
+  <meta name="theme-color" content="#1f77b4" />
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pocket ML" />
+  <meta property="og:title" content="Pocket ML: Python ML cheat sheets that actually run" />
+  <meta property="og:description" content="Sixteen Python ML cheat sheets, from NumPy and pandas to PyTorch. Every code block runs as written, and a weekly test re-runs all of them on the newest library versions. Each sheet ends with the mistakes people tend to make." />
+  <meta property="og:url" content="https://pocket-ml.vercel.app/" />
+  <meta property="og:image" content="https://pocket-ml.vercel.app/assets/brand/social-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Pocket ML logo and three cheat-sheet cards tucked into a blue pocket" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.1.1/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.1.1/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.1.1/600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.1/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.1/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-egyptian-hieroglyphs@5.1.1/egyptian-hieroglyphs-400.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+  <style>
+    /* Palette: Matplotlib's tab10 colors, the ones every ML plot starts with. */
+    :root {
+      --tab-blue: #1f77b4;
+      --tab-orange: #ff7f0e;
+      --tab-green: #2ca02c;
+      --tab-purple: #9467bd;
+      --tab-cyan: #17becf;
+      --tab-red: #d62728;
+
+      --bg: #fbfcfd;
+      --surface: #f2f5f8;
+      --code-bg: #f4f6f9;
+      --ink: #17202a;
+      --muted: #5b6673;
+      --rule: #dde3e9;
+      --link: #17609a;
+      --focus: #1f77b4;
+      --mark: #fff1b8;
+
+      --syn-keyword: #7a4fb0;
+      --syn-string: #24812a;
+      --syn-number: #c25e00;
+      --syn-func: #17609a;
+      --syn-comment: #6b7682;
+      --syn-builtin: #0f7c87;
+
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --topbar: 56px;
+      --sidebar: 248px;
+      --outline: 220px;
+      --measure: 46rem;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #10161d;
+      --surface: #17202a;
+      --code-bg: #141c25;
+      --ink: #e3e9ef;
+      --muted: #97a3b0;
+      --rule: #26313d;
+      --link: #74b6ea;
+      --focus: #74b6ea;
+      --mark: #4a3f12;
+      --syn-keyword: #c3a4ec;
+      --syn-string: #8fd18a;
+      --syn-number: #ffb067;
+      --syn-func: #8cc4f0;
+      --syn-comment: #7f8b98;
+      --syn-builtin: #6fd6e0;
+    }
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --bg: #10161d;
+        --surface: #17202a;
+        --code-bg: #141c25;
+        --ink: #e3e9ef;
+        --muted: #97a3b0;
+        --rule: #26313d;
+        --link: #74b6ea;
+        --focus: #74b6ea;
+        --mark: #4a3f12;
+        --syn-keyword: #c3a4ec;
+        --syn-string: #8fd18a;
+        --syn-number: #ffb067;
+        --syn-func: #8cc4f0;
+        --syn-comment: #7f8b98;
+        --syn-builtin: #6fd6e0;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: calc(var(--topbar) + 16px); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--sans); font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-underline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+    button { font: inherit; color: inherit; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ── Top bar ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 20; height: var(--topbar);
+      display: flex; align-items: center; gap: 16px; padding: 0 20px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
+      font-weight: 600; font-size: 15px; white-space: nowrap;
+    }
+    .brand-logo { display: block; width: 30px; height: 30px; }
+    .search-trigger {
+      display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 340px; margin-left: 12px;
+      padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface);
+      color: var(--muted); font-size: 14px; cursor: pointer; text-align: left;
+    }
+    .search-trigger:hover { border-color: color-mix(in srgb, var(--muted) 50%, var(--rule)); }
+    .search-trigger .prompt { font-family: var(--mono); color: var(--tab-blue); }
+    .search-trigger .label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    kbd {
+      font-family: var(--mono); font-size: 12px; line-height: 1; padding: 3px 6px;
+      border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; background: var(--bg); color: var(--muted);
+    }
+    .topbar-end { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+    .icon-btn {
+      display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px;
+      border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: none;
+    }
+    .icon-btn:hover { background: var(--surface); color: var(--ink); }
+    .icon-btn svg { width: 19px; height: 19px; }
+    .menu-btn { display: none; }
+    .scrim { display: none; }
+
+    /* ── Shell ── */
+    .shell {
+      display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      max-width: 1440px; margin: 0 auto;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: sticky; top: var(--topbar); height: calc(100vh - var(--topbar));
+      overflow-y: auto; padding: 24px 12px 40px 20px; border-right: 1px solid var(--rule);
+    }
+    .nav-group { margin-bottom: 22px; }
+    .nav-group h2 {
+      display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding-left: 10px;
+      font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; background: var(--c); }
+    .nav-group a {
+      display: block; padding: 5px 10px; margin: 1px 0; border-radius: 6px;
+      color: var(--ink); text-decoration: none; font-size: 14.5px;
+      border-left: 3px solid transparent;
+    }
+    .nav-group a:hover { background: var(--surface); }
+    .nav-group a[aria-current="page"] {
+      background: color-mix(in srgb, var(--c) 12%, transparent);
+      border-left-color: var(--c); border-radius: 0 6px 6px 0; font-weight: 500;
+    }
+    .nav-new {
+      font-size: 11px; font-weight: 500; margin-left: 6px; padding: 1px 6px; border-radius: 10px;
+      background: color-mix(in srgb, var(--tab-green) 16%, transparent); color: var(--syn-string);
+    }
+
+    /* ── Main ── */
+    main { min-width: 0; }
+    .page { display: grid; grid-template-columns: minmax(0, 1fr) var(--outline); gap: 40px; padding: 40px 40px 80px 56px; }
+    .page.home { display: block; padding: 0 40px 80px 56px; }
+
+    /* ── Home ── */
+    .hero { max-width: 760px; padding: 64px 0 40px; }
+    .hero h1 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 16px; font-weight: 600; text-wrap: balance; }
+    .hero p { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 38em; }
+    .repl {
+      display: flex; align-items: center; gap: 12px; width: 100%; max-width: 640px;
+      padding: 14px 18px; border-radius: 12px; cursor: text; text-align: left;
+      background: var(--code-bg); border: 1px solid var(--rule);
+      font-family: var(--mono); font-size: 17px;
+    }
+    .repl:hover { border-color: var(--tab-blue); }
+    .repl .prompt { color: var(--tab-blue); font-weight: 500; }
+    .repl .typed { color: var(--muted); flex: 1; }
+    .repl .caret { display: inline-block; width: 9px; height: 1.1em; vertical-align: text-bottom; background: var(--tab-blue); animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-hints { margin-top: 14px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+    .hero-hints button {
+      border: 1px solid var(--rule); background: none; border-radius: 999px; padding: 2px 10px;
+      font-family: var(--mono); font-size: 13px; color: var(--ink); cursor: pointer;
+    }
+    .hero-hints button:hover { border-color: var(--tab-blue); color: var(--link); }
+
+    .shelf { max-width: 1040px; padding-top: 8px; }
+    .shelf-group { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--rule); }
+    .shelf-group h2 { display: flex; gap: 10px; align-items: baseline; margin: 0; font-size: 17px; font-weight: 600; }
+    .shelf-group h2 .swatch { transform: translateY(1px); }
+    .shelf-group h2 + p { margin: 4px 0 0 18px; font-size: 14px; color: var(--muted); }
+    .shelf-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 24px; }
+    .shelf-list a { display: block; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+    .shelf-list a:hover { background: var(--surface); }
+    .shelf-list strong { display: block; font-weight: 500; }
+    .shelf-list .desc { display: block; font-size: 14px; color: var(--muted); line-height: 1.45; }
+    .home-note { max-width: 1040px; border-top: 1px solid var(--rule); padding-top: 20px; color: var(--muted); font-size: 14px; }
+
+    /* ── Article ── */
+    article { min-width: 0; max-width: var(--measure); }
+    .crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
+    article h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 600; text-wrap: balance; }
+    article .lead { font-size: 18.5px; color: var(--muted); margin: 0 0 28px; padding: 0; border: 0; }
+    article .lead p { margin: 0; }
+    article hr { display: none; }
+    article h2 {
+      font-size: 23px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600;
+      margin: 48px 0 14px; padding-top: 18px; border-top: 1px solid var(--rule); position: relative;
+    }
+    article h3 { font-size: 18px; font-weight: 600; margin: 30px 0 10px; position: relative; }
+    .anchor {
+      position: absolute; left: -1.1em; padding-right: 0.3em; text-decoration: none;
+      color: var(--muted); opacity: 0; font-weight: 400;
+    }
+    h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
+    article p, article li { max-width: 72ch; }
+    article ul, article ol { padding-left: 1.4em; }
+    article li { margin: 4px 0; }
+    article li input[type="checkbox"] { margin-right: 6px; }
+    article :not(pre) > code {
+      font-family: var(--mono); font-size: 0.88em; padding: 1px 5px; border-radius: 4px;
+      background: var(--code-bg); border: 1px solid var(--rule);
+    }
+    article strong { font-weight: 600; }
+
+    /* Code blocks */
+    .code {
+      position: relative; margin: 16px 0 22px; border-radius: 10px;
+      background: var(--code-bg); border: 1px solid var(--rule);
+    }
+    .code-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px 0 14px; font-family: var(--mono); font-size: 12px; color: var(--muted);
+    }
+    .code-bar .lang::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--tab-blue); margin-right: 7px; transform: translateY(-1px); }
+    .code-bar .lang[data-lang="sql"]::before { background: var(--tab-orange); }
+    .code-bar .lang[data-lang="bash"]::before { background: var(--tab-green); }
+    .copy {
+      border: 1px solid transparent; background: none; border-radius: 6px; padding: 3px 8px;
+      font-family: var(--sans); font-size: 12.5px; color: var(--muted); cursor: pointer;
+    }
+    .copy:hover { border-color: var(--rule); color: var(--ink); background: var(--bg); }
+    .copy.done { color: var(--syn-string); }
+    .code pre { margin: 0; padding: 8px 16px 14px; overflow-x: auto; }
+    .code code { font-family: var(--mono); font-size: 13.5px; line-height: 1.55; tab-size: 4; }
+    .norun-note { font-size: 13px; color: var(--muted); margin: 10px 0 -8px; }
+
+    .hljs-keyword, .hljs-literal, .hljs-meta .hljs-keyword { color: var(--syn-keyword); }
+    .hljs-string, .hljs-regexp, .hljs-subst { color: var(--syn-string); }
+    .hljs-number { color: var(--syn-number); }
+    .hljs-title, .hljs-title.function_, .hljs-title.class_ { color: var(--syn-func); }
+    .hljs-built_in, .hljs-type { color: var(--syn-builtin); }
+    .hljs-comment, .hljs-quote { color: var(--syn-comment); font-style: italic; }
+    .hljs-meta, .hljs-params, .hljs-attr, .hljs-variable { color: inherit; }
+    .hljs-symbol, .hljs-operator { color: inherit; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--rule); border-radius: 10px; }
+    article table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+    article th { text-align: left; font-weight: 600; padding: 9px 14px; background: var(--surface); border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    article td { padding: 8px 14px; border-top: 1px solid var(--rule); vertical-align: top; }
+    article tr:first-child td { border-top: 0; }
+    article td code { white-space: nowrap; }
+
+    /* Prev / next */
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; }
+    .pager a {
+      display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px;
+      text-decoration: none; color: var(--ink);
+    }
+    .pager a:hover { border-color: var(--tab-blue); }
+    .pager small { display: block; color: var(--muted); font-size: 13px; }
+    .pager .next { text-align: right; grid-column: 2; }
+    .tested { margin-top: 28px; font-size: 13.5px; color: var(--muted); }
+
+    /* Outline */
+    .outline { position: sticky; top: calc(var(--topbar) + 40px); align-self: start; max-height: calc(100vh - var(--topbar) - 60px); overflow-y: auto; font-size: 13.5px; }
+    .outline h2 { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--muted); }
+    .outline ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+    .outline a { display: block; padding: 3px 0 3px 12px; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.4; }
+    .outline a:hover { color: var(--ink); }
+    .outline a.active { color: var(--ink); border-left-color: var(--tab-blue); }
+    .outline .print-btn { margin-top: 16px; border: 0; background: none; padding: 0; color: var(--link); cursor: pointer; font-size: 13.5px; }
+
+    .status { padding: 80px 0; color: var(--muted); }
+    .status.error { color: var(--tab-red); }
+    .status code { font-family: var(--mono); }
+
+    /* Footer */
+    .site-foot { border-top: 1px solid var(--rule); padding: 22px 56px 32px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 22px; }
+    .site-foot a { color: var(--muted); }
+    .sign { cursor: default; letter-spacing: 0.05em; user-select: none; font-family: var(--sans), "Noto Sans Egyptian Hieroglyphs", sans-serif; }
+
+    /* ── Search dialog ── */
+    dialog.search {
+      width: min(680px, calc(100vw - 24px)); max-height: min(620px, calc(100vh - 80px));
+      margin: 72px auto auto; padding: 0; border: 1px solid var(--rule); border-radius: 14px;
+      background: var(--bg); color: var(--ink); box-shadow: 0 24px 60px -12px rgba(16, 22, 29, 0.35);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    dialog.search[open] { display: flex; }
+    dialog.search::backdrop { background: rgba(16, 22, 29, 0.45); }
+    .search-field { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+    .search-field .prompt { font-family: var(--mono); color: var(--tab-blue); font-weight: 500; }
+    .search-field input::-webkit-search-cancel-button { display: none; }
+    .search-field input { flex: 1; border: 0; outline: 0; background: none; color: var(--ink); font-family: var(--mono); font-size: 16px; min-width: 0; }
+    .results { overflow-y: auto; padding: 6px; margin: 0; list-style: none; }
+    .results li a { display: block; padding: 9px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+    .results li[aria-selected="true"] a { background: color-mix(in srgb, var(--tab-blue) 12%, transparent); }
+    .results .where { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--muted); }
+    .results .title { font-weight: 500; }
+    .results .snippet { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .results mark { background: var(--mark); color: inherit; border-radius: 2px; }
+    .search-empty { padding: 22px 18px; color: var(--muted); font-size: 14px; }
+    .search-foot { display: flex; gap: 14px; padding: 8px 14px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--muted); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1180px) {
+      .page { grid-template-columns: minmax(0, 1fr); padding: 32px 32px 64px 44px; }
+      .outline { display: none; }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .menu-btn { display: inline-grid; }
+      .sidebar {
+        position: fixed; z-index: 30; top: var(--topbar); left: 0; bottom: 0; height: auto; width: min(300px, 86vw);
+        background: var(--bg); transform: translateX(-102%); transition: transform 0.2s ease;
+        visibility: hidden;
+      }
+      body.nav-open .sidebar { transform: none; visibility: visible; box-shadow: 8px 0 24px -12px rgba(16, 22, 29, 0.3); }
+      .scrim { position: fixed; inset: var(--topbar) 0 0 0; z-index: 25; background: rgba(16, 22, 29, 0.35); display: none; }
+      body.nav-open .scrim { display: block; }
+      .page, .page.home { padding: 24px 18px 56px; }
+      .hero { padding: 36px 0 28px; }
+      .shelf-group { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .search-trigger { flex: 1; margin-left: 4px; }
+      .search-trigger kbd { display: none; }
+      .brand-text { display: none; }
+      article h1 { font-size: 30px; }
+      .anchor { display: none; }
+      .site-foot { padding: 20px 18px 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .repl .caret { animation: none; }
+      .sidebar { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .outline, .pager, .site-foot, .copy, .anchor, .scrim { display: none !important; }
+      .shell, .page { display: block; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      article { max-width: none; }
+      article h2 { break-after: avoid; margin-top: 18pt; }
+      .code { break-inside: avoid; border-color: #ccc; }
+      .code pre { white-space: pre-wrap; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open sheet list" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="#/">
+    <img class="brand-logo" src="assets/brand/logo.svg" width="30" height="30" alt="" />
+    <span class="brand-text">Pocket ML</span>
+  </a>
+  <button class="search-trigger" id="search-trigger" aria-label="Search all sheets">
+    <span class="prompt">&gt;&gt;&gt;</span>
+    <span class="label">Search sheets and snippets</span>
+    <kbd>/</kbd>
+  </button>
+  <div class="topbar-end">
+    <button class="icon-btn" id="theme-btn" aria-label="Switch theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    </button>
+    <a class="icon-btn" href="https://github.com/404rush/pocket-ml" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Cheat sheets"></nav>
+  <div class="scrim" id="scrim"></div>
+  <main id="main" tabindex="-1">
+    <div id="view"></div>
+    <footer class="site-foot">
+      <span>Pocket ML, made by <a href="https://github.com/404rush">Arush Giri</a></span>
+      <a href="LICENSE">MIT License</a>
+      <a href="https://github.com/404rush/pocket-ml/blob/main/CONTRIBUTING.md">Contribute a fix</a>
+      <span class="sign" title="rush was here">﹏𓊝﹏</span>
+    </footer>
+  </main>
+</div>
+
+<dialog class="search" id="search" aria-label="Search">
+  <label class="search-field">
+    <span class="prompt" aria-hidden="true">&gt;&gt;&gt;</span>
+    <span class="visually-hidden">Search</span>
+    <input id="search-input" type="search" placeholder="groupby, early stopping, confusion matrix…" autocomplete="off" spellcheck="false"
+           role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" />
+    <kbd>Esc</kbd>
+  </label>
+  <ul class="results" id="results" role="listbox" aria-label="Results"></ul>
+  <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span id="search-count"></span></div>
+</dialog>
+
+<script>
+/* ﹏𓊝﹏  Pocket ML, made by Arush Giri (rush). */
+
+// Groups and order of the sheets. File numbers are stable IDs, not reading order.
+const GROUPS = [
+  { name: "Start here", color: "var(--tab-cyan)", blurb: "The whole process in one page.", sheets: [
+    { id: "workflow", label: "ML Project Workflow", file: "cheatsheets/16_ml_workflow.md", isNew: true,
+      desc: "From framing a problem to a saved model, with a leakage checklist." },
+  ]},
+  { name: "Foundations", color: "var(--tab-blue)", blurb: "Arrays, tables, plots and the maths behind them.", sheets: [
+    { id: "numpy", label: "NumPy", file: "cheatsheets/01_numpy.md",
+      desc: "Arrays, broadcasting, axes, linear algebra, random numbers." },
+    { id: "pandas", label: "Pandas", file: "cheatsheets/02_pandas.md",
+      desc: "Selecting, groupby, merges, reshaping, dates, pandas 3 changes." },
+    { id: "plots", label: "Matplotlib & Seaborn", file: "cheatsheets/04_matplotlib_seaborn.md",
+      desc: "Which chart when, subplots, and model diagnostic plots." },
+    { id: "statistics", label: "Statistics for ML", file: "cheatsheets/09_statistics_for_ml.md",
+      desc: "Distributions, tests, intervals, A/B tests, regression inference." },
+  ]},
+  { name: "Data", color: "var(--tab-orange)", blurb: "Getting data in and making it usable.", sheets: [
+    { id: "sql", label: "SQL for Data Science", file: "cheatsheets/11_sql_data_science.md",
+      desc: "Joins, CTEs, window functions, analytics queries, pandas equivalents." },
+    { id: "regex", label: "Regex for Data Cleaning", file: "cheatsheets/10_regex_data_cleaning.md",
+      desc: "Patterns, groups, lookarounds and pandas .str recipes." },
+    { id: "preprocessing", label: "Data Preprocessing", file: "cheatsheets/05_data_preprocessing.md",
+      desc: "Imputation, outliers, scaling, encoding, imbalance, without leakage." },
+    { id: "features", label: "Feature Engineering", file: "cheatsheets/06_feature_engineering.md",
+      desc: "Ratios, aggregates, dates, lags, text, PCA and feature selection." },
+  ]},
+  { name: "Models", color: "var(--tab-green)", blurb: "Training, tuning and judging models.", sheets: [
+    { id: "sklearn", label: "Scikit-learn", file: "cheatsheets/03_scikit_learn.md",
+      desc: "Estimators, pipelines, cross-validation, tuning, clustering." },
+    { id: "evaluation", label: "Model Evaluation", file: "cheatsheets/07_model_evaluation.md",
+      desc: "Metrics, thresholds, calibration, comparison and SHAP." },
+    { id: "boosting", label: "XGBoost / LightGBM / CatBoost", file: "cheatsheets/12_xgboost_lightgbm_catboost.md",
+      desc: "Early stopping, categoricals, tuning order, importance." },
+    { id: "timeseries", label: "Time Series", file: "cheatsheets/14_time_series.md", isNew: true,
+      desc: "Resampling, decomposition, ARIMA, Holt-Winters, ML forecasts." },
+    { id: "nlp", label: "NLP & Text", file: "cheatsheets/15_nlp_text.md", isNew: true,
+      desc: "TF-IDF pipelines, similarity, topics, embeddings, transformers." },
+  ]},
+  { name: "Deep learning", color: "var(--tab-purple)", blurb: "Neural networks in both major frameworks.", sheets: [
+    { id: "keras", label: "Keras", file: "cheatsheets/08_deep_learning_keras.md",
+      desc: "Keras 3 models, callbacks, CNNs, sequences, transfer learning." },
+    { id: "pytorch", label: "PyTorch", file: "cheatsheets/13_pytorch.md", isNew: true,
+      desc: "Tensors, autograd, the training loop, DataLoaders, saving." },
+  ]},
+];
+
+const SHEETS = GROUPS.flatMap(g => g.sheets.map(s => ({ ...s, group: g })));
+const byId = Object.fromEntries(SHEETS.map(s => [s.id, s]));
+const $ = sel => document.querySelector(sel);
+const view = $("#view");
+const cache = new Map();
+
+marked.use({ gfm: true });
+
+/* ── Helpers ── */
+const escapeHtml = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slugify = s => s.toLowerCase().replace(/[`*_]/g, "").replace(/&[a-z]+;/g, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+
+function loadSheet(sheet) {
+  if (!cache.has(sheet.file)) {
+    cache.set(sheet.file, fetch(sheet.file).then(r => {
+      if (!r.ok) throw new Error(r.status + " " + r.statusText);
+      return r.text();
+    }).catch(err => { cache.delete(sheet.file); throw err; }));
+  }
+  return cache.get(sheet.file);
+}
+
+/* ── Theme ── */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
+};
+function applyTheme(t) { document.documentElement.dataset.theme = t || "auto"; }
+applyTheme(store.get("theme"));
+$("#theme-btn").addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme;
+  const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = current === "dark" || (current === "auto" && systemDark);
+  const next = isDark ? "light" : "dark";
+  applyTheme(next); store.set("theme", next);
+});
+
+/* ── Sidebar ── */
+function buildSidebar() {
+  $("#sidebar").innerHTML = GROUPS.map(g => `
+    <section class="nav-group" style="--c:${g.color}">
+      <h2><span class="swatch" aria-hidden="true"></span>${g.name}</h2>
+      ${g.sheets.map(s => `<a href="#/${s.id}" data-id="${s.id}">${s.label}${s.isNew ? '<span class="nav-new">new</span>' : ""}</a>`).join("")}
+    </section>`).join("");
+}
+function markCurrent(id) {
+  document.querySelectorAll(".sidebar a").forEach(a => {
+    if (a.dataset.id === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+const closeNav = () => { document.body.classList.remove("nav-open"); $("#menu-btn").setAttribute("aria-expanded", "false"); };
+$("#menu-btn").addEventListener("click", () => {
+  const open = document.body.classList.toggle("nav-open");
+  $("#menu-btn").setAttribute("aria-expanded", String(open));
+});
+$("#scrim").addEventListener("click", closeNav);
+$("#sidebar").addEventListener("click", e => { if (e.target.closest("a")) closeNav(); });
+
+/* ── Home ── */
+const SUGGESTIONS = ["groupby", "train_test_split", "early stopping", "confusion matrix", "window functions", "DataLoader"];
+function renderHome() {
+  document.title = "Pocket ML: Python ML cheat sheets";
+  markCurrent(null);
+  view.innerHTML = `
+    <div class="page home">
+      <section class="hero">
+        <h1>Python ML cheat sheets that actually run</h1>
+        <p>Sixteen cheat sheets, from NumPy and pandas to PyTorch. Every code block runs as written and gets re-tested each week on the newest library versions, so you can paste it straight into a notebook.</p>
+        <button class="repl" id="hero-search" aria-label="Search all sheets">
+          <span class="prompt">&gt;&gt;&gt;</span><span class="typed">search("how do I …")</span><span class="caret" aria-hidden="true"></span>
+        </button>
+        <div class="hero-hints"><span>Try</span>${SUGGESTIONS.map(s => `<button data-q="${s}">${s}</button>`).join("")}</div>
+      </section>
+      <div class="shelf">
+        ${GROUPS.map(g => `
+          <section class="shelf-group" style="--c:${g.color}">
+            <div><h2><span class="swatch" aria-hidden="true"></span>${g.name}</h2><p>${g.blurb}</p></div>
+            <div class="shelf-list">
+              ${g.sheets.map(s => `<a href="#/${s.id}"><strong>${s.label}${s.isNew ? '<span class="nav-new">new</span>' : ""}</strong><span class="desc">${s.desc}</span></a>`).join("")}
+            </div>
+          </section>`).join("")}
+      </div>
+      <p class="home-note">New to ML? Start with the <a href="#/workflow">ML Project Workflow</a>, then follow the groups from top to bottom.</p>
+    </div>`;
+  $("#hero-search").addEventListener("click", () => openSearch());
+  view.querySelectorAll(".hero-hints button").forEach(b => b.addEventListener("click", () => openSearch(b.dataset.q)));
+  window.scrollTo(0, 0);
+}
+
+/* ── Sheet ── */
+let spy = null;
+function renderSheet(sheet, section) {
+  markCurrent(sheet.id);
+  document.title = sheet.label + " | Pocket ML";
+  view.innerHTML = `<div class="page"><article><p class="status">Loading ${escapeHtml(sheet.label)}…</p></article></div>`;
+
+  loadSheet(sheet).then(md => {
+    if (currentId() !== sheet.id) return;   // user navigated away meanwhile
+    const html = marked.parse(md.replace(/<!--\s*norun\s*-->\s*\n/g, "<p class=\"norun-note\">Needs a download, a GPU or your own files, so this one isn't run in the tests.</p>\n\n"));
+    const idx = SHEETS.indexOf(sheet);
+    const prev = SHEETS[idx - 1], next = SHEETS[idx + 1];
+
+    view.innerHTML = `
+      <div class="page">
+        <article id="article">
+          <p class="crumb" style="--c:${sheet.group.color}"><span class="swatch" aria-hidden="true"></span>${sheet.group.name}</p>
+          ${html}
+          <p class="tested">Every block on this page without a note runs top to bottom in CI with deprecation warnings treated as errors.
+            Spotted a problem? <a href="https://github.com/404rush/pocket-ml/issues/new?title=${encodeURIComponent(sheet.label + ": ")}">Open an issue</a>.</p>
+          <nav class="pager" aria-label="Previous and next sheet">
+            ${prev ? `<a class="prev" href="#/${prev.id}"><small>Previous</small>${prev.label}</a>` : "<span></span>"}
+            ${next ? `<a class="next" href="#/${next.id}"><small>Next</small>${next.label}</a>` : ""}
+          </nav>
+        </article>
+        <aside class="outline" aria-label="On this page"><h2>On this page</h2><ol id="outline-list"></ol>
+          <button class="print-btn" onclick="window.print()">Print this sheet</button></aside>
+      </div>`;
+    enhance(sheet);
+    if (section && document.getElementById(section)) document.getElementById(section).scrollIntoView();
+    else window.scrollTo(0, 0);
+  }).catch(err => {
+    view.innerHTML = `<div class="page"><article><p class="status error">Couldn't load <code>${escapeHtml(sheet.file)}</code> (${escapeHtml(err.message)}).
+      If you opened index.html straight from disk, serve the folder instead: <code>python -m http.server 8000</code>, then open http://localhost:8000.</p></article></div>`;
+  });
+}
+
+function enhance(sheet) {
+  const article = $("#article");
+
+  // Lead paragraph: the first blockquote
+  const bq = article.querySelector("h1 + blockquote");
+  if (bq) bq.classList.add("lead");
+
+  // Heading ids and anchor links
+  const seen = {};
+  article.querySelectorAll("h2, h3").forEach(h => {
+    let id = slugify(h.textContent) || "section";
+    seen[id] = (seen[id] || 0) + 1;
+    if (seen[id] > 1) id += "-" + seen[id];
+    h.id = id;
+    const a = document.createElement("a");
+    a.className = "anchor"; a.href = `#/${sheet.id}/${id}`; a.textContent = "#";
+    a.setAttribute("aria-label", "Link to " + h.textContent);
+    h.prepend(a);
+  });
+
+  // Code blocks: highlight, language label, copy button
+  article.querySelectorAll("pre > code").forEach(code => {
+    const lang = (code.className.match(/language-(\w+)/) || [, ""])[1];
+    if (lang && hljs.getLanguage(lang)) hljs.highlightElement(code);
+    const pre = code.parentElement;
+    const wrap = document.createElement("div");
+    wrap.className = "code";
+    wrap.innerHTML = `<div class="code-bar"><span class="lang" data-lang="${lang}">${lang || "text"}</span><button class="copy" type="button">Copy</button></div>`;
+    pre.replaceWith(wrap);
+    wrap.appendChild(pre);
+    wrap.querySelector(".copy").addEventListener("click", e => copyCode(e.currentTarget, code.textContent));
+  });
+
+  // Tables scroll sideways on small screens
+  article.querySelectorAll("table").forEach(t => {
+    const w = document.createElement("div");
+    w.className = "table-wrap";
+    t.replaceWith(w); w.appendChild(t);
+  });
+
+  // Outline + scroll spy
+  const h2s = [...article.querySelectorAll("h2")];
+  $("#outline-list").innerHTML = h2s.map(h => `<li><a href="#/${sheet.id}/${h.id}" data-target="${h.id}">${escapeHtml(h.textContent.replace(/^#/, ""))}</a></li>`).join("");
+  if (spy) spy.disconnect();
+  const links = Object.fromEntries([...document.querySelectorAll("#outline-list a")].map(a => [a.dataset.target, a]));
+  spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        Object.values(links).forEach(l => l.classList.remove("active"));
+        links[en.target.id]?.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-70px 0px -70% 0px" });
+  h2s.forEach(h => spy.observe(h));
+}
+
+function copyCode(btn, text) {
+  const done = () => { btn.textContent = "Copied"; btn.classList.add("done"); setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1600); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text.replace(/\n$/, "")).then(done, () => fallbackCopy(text, done));
+  else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch { /* nothing else to try */ }
+  ta.remove();
+}
+
+/* ── Routing: #/sheet or #/sheet/section. Old links (#pandas) still work. ── */
+function parseHash() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  const [id, section] = h.split("/");
+  return { id: id || "", section };
+}
+const currentId = () => parseHash().id;
+let renderedId = null;
+function route() {
+  const { id, section } = parseHash();
+  if (id && !byId[id]) { renderedId = null; return renderHome(); }
+  if (!location.hash.startsWith("#/") && id) { history.replaceState(null, "", `#/${id}`); }
+  if (!id) { renderedId = null; return renderHome(); }
+  if (renderedId === id && document.getElementById("article")) {
+    const el = section && document.getElementById(section);
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+    return;
+  }
+  renderedId = id;
+  renderSheet(byId[id], section);
+}
+window.addEventListener("hashchange", route);
+
+/* ── Search across every sheet ── */
+let index = null;
+async function buildIndex() {
+  if (index) return index;
+  const docs = await Promise.all(SHEETS.map(s => loadSheet(s).then(md => ({ s, md })).catch(() => ({ s, md: "" }))));
+  index = [];
+  for (const { s, md } of docs) {
+    const seen = {};
+    let current = { sheet: s, title: s.label, slug: "", body: "" };
+    const flush = () => { if (current.body.trim() || current.slug) index.push({ ...current, lower: (current.title + "\n" + current.body).toLowerCase() }); };
+    for (const line of md.split("\n")) {
+      const m = line.match(/^(#{2,3})\s+(.*)$/);
+      if (m) {
+        flush();
+        let slug = slugify(m[2]) || "section";
+        seen[slug] = (seen[slug] || 0) + 1;
+        if (seen[slug] > 1) slug += "-" + seen[slug];
+        current = { sheet: s, title: m[2].replace(/`/g, ""), slug, body: "" };
+      } else if (!/^#\s/.test(line)) {
+        current.body += line + "\n";
+      }
+    }
+    flush();
+  }
+  return index;
+}
+
+function search(q) {
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  const out = [];
+  for (const entry of index) {
+    let score = 0, ok = true;
+    const titleLow = entry.title.toLowerCase();
+    for (const t of terms) {
+      const inTitle = titleLow.includes(t), inSheet = entry.sheet.label.toLowerCase().includes(t);
+      const hits = entry.lower.split(t).length - 1;
+      if (!hits && !inSheet) { ok = false; break; }
+      score += (inTitle ? 12 : 0) + (inSheet ? 4 : 0) + Math.min(hits, 6);
+    }
+    if (ok && entry.lower.includes(terms.join(" "))) score += 6;
+    if (ok) out.push({ entry, score });
+  }
+  return out.sort((a, b) => b.score - a.score).slice(0, 30);
+}
+
+function snippetFor(entry, terms) {
+  const lines = entry.body.split("\n").map(l => l.trim())
+    .filter(l => l && !l.startsWith("```") && !/^\|[-:| ]+\|?$/.test(l) && !l.startsWith("<!--"))
+    .map(l => l.replace(/\\\|/g, "¦").replace(/^\||\|$/g, "").replace(/\s*\|\s*/g, "   ").replace(/¦/g, "|")
+               .replace(/^[-*]\s+/, "").replace(/\*\*|`/g, "").trim());
+  const line = lines.find(l => terms.some(t => l.toLowerCase().includes(t))) || lines[0] || "";
+  let html = escapeHtml(line.length > 140 ? line.slice(0, 140) + "…" : line);
+  for (const t of terms) {
+    if (t.length < 2) continue;
+    html = html.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`);
+  }
+  return html;
+}
+
+const dlg = $("#search"), input = $("#search-input"), results = $("#results");
+let selected = 0, lastResults = [];
+
+async function openSearch(prefill = "") {
+  if (!dlg.open) dlg.showModal();
+  input.value = prefill;
+  input.focus();
+  results.innerHTML = `<li class="search-empty">Loading the index…</li>`;
+  await buildIndex();
+  renderResults();
+}
+function renderResults() {
+  const q = input.value.trim();
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (/^(rush|﹏𓊝﹏|arush)$/i.test(q)) {
+    results.innerHTML = `<li class="search-empty">﹏𓊝﹏ Pocket ML is made by Arush Giri. Thanks for reading.</li>`;
+    $("#search-count").textContent = ""; lastResults = []; return;
+  }
+  if (!q) {
+    results.innerHTML = SHEETS.map((s, i) => `<li role="option" id="opt-${i}" aria-selected="${i === 0}"><a href="#/${s.id}"><span class="where"><span class="swatch" style="--c:${s.group.color}"></span>${s.group.name}</span><span class="title">${s.label}</span></a></li>`).join("");
+    lastResults = SHEETS.map(s => ({ href: "#/" + s.id }));
+    selected = 0; $("#search-count").textContent = SHEETS.length + " sheets"; return;
+  }
+  const found = search(q);
+  lastResults = found.map(({ entry }) => ({ href: `#/${entry.sheet.id}${entry.slug ? "/" + entry.slug : ""}` }));
+  selected = 0;
+  $("#search-count").textContent = found.length ? `${found.length}${found.length === 30 ? "+" : ""} matches` : "";
+  results.innerHTML = found.length ? found.map(({ entry }, i) => `
+    <li role="option" id="opt-${i}" aria-selected="${i === 0}">
+      <a href="${lastResults[i].href}">
+        <span class="where"><span class="swatch" style="--c:${entry.sheet.group.color}"></span>${entry.sheet.label}</span>
+        <span class="title">${escapeHtml(entry.title)}</span>
+        <span class="snippet">${snippetFor(entry, terms)}</span>
+      </a>
+    </li>`).join("")
+    : `<li class="search-empty">Nothing matches “${escapeHtml(q)}”. Try a function name like <code>merge</code> or a topic like <code>imbalance</code>.</li>`;
+}
+function moveSelection(d) {
+  if (!lastResults.length) return;
+  selected = (selected + d + lastResults.length) % lastResults.length;
+  results.querySelectorAll("[role=option]").forEach((li, i) => li.setAttribute("aria-selected", String(i === selected)));
+  const el = document.getElementById("opt-" + selected);
+  el?.scrollIntoView({ block: "nearest" });
+  input.setAttribute("aria-activedescendant", "opt-" + selected);
+}
+input.addEventListener("input", () => { if (index) renderResults(); });
+input.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") { e.preventDefault(); moveSelection(1); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); moveSelection(-1); }
+  else if (e.key === "Enter" && lastResults[selected]) { e.preventDefault(); go(lastResults[selected].href); }
+});
+results.addEventListener("click", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); go(a.getAttribute("href")); } });
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+function go(href) {
+  dlg.close();
+  if (location.hash === href) route(); else location.hash = href;
+}
+$("#search-trigger").addEventListener("click", () => openSearch());
+document.addEventListener("keydown", e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+    e.preventDefault(); openSearch();
+  }
+});
+if (/Mac|iPhone|iPad/.test(navigator.platform)) $("#search-trigger kbd").textContent = "/";
+
+/* ── Start ── */
+buildSidebar();
+route();
+console.log("%c﹏𓊝﹏ Pocket ML, made by Arush Giri (rush).", "color:#1f77b4;font-weight:600");
+</script>
+</body>
+</html>
