@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  Source for banner.png (1280x400) and social-preview.png (1280x640).
+  Open banner.html#readme or banner.html#social in a browser and screenshot at that size,
+  or run: python scripts/render_brand.py
+  ﹏𓊝﹏
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Pocket ML banner</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.1.1/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.1.1/600.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.1/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.1/500.css" />
+<style>
+  :root {
+    --blue: #1f77b4; --orange: #ff7f0e; --green: #2ca02c; --purple: #9467bd; --cyan: #17becf;
+    --bg: #fbfcfd; --ink: #17202a; --muted: #5b6673; --rule: #dde3e9; --code: #f4f6f9;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; overflow: hidden; background: var(--bg); }
+  body { font-family: "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .frame {
+    position: relative; width: 1280px; height: 640px; overflow: hidden;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(23, 32, 42, 0.09) 1px, transparent 1.4px) 0 0 / 24px 24px,
+      var(--bg);
+  }
+  body.readme .frame { height: 400px; }
+
+  .copy { position: absolute; left: 88px; top: 50%; transform: translateY(-50%); width: 620px; }
+  .mark { display: flex; align-items: center; gap: 22px; }
+  .mark svg { width: 92px; height: 92px; flex: none; }
+  h1 { font-size: 88px; line-height: 1; font-weight: 600; letter-spacing: -0.035em; }
+  .tag { margin-top: 26px; font-size: 31px; line-height: 1.3; color: var(--muted); letter-spacing: -0.01em; }
+  .facts { margin-top: 34px; display: flex; gap: 30px; font-size: 20px; color: var(--ink); }
+  .facts span { display: flex; align-items: center; gap: 10px; }
+  .facts i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+  .prompt { margin-top: 34px; display: inline-flex; gap: 14px; align-items: center; padding: 14px 20px; border-radius: 12px;
+    background: var(--code); border: 1px solid var(--rule); font-family: "IBM Plex Mono", monospace; font-size: 22px; color: var(--muted); }
+  .prompt b { color: var(--blue); font-weight: 500; }
+
+  body.readme .mark svg { width: 74px; height: 74px; }
+  body.readme h1 { font-size: 72px; }
+  body.readme .tag { margin-top: 18px; font-size: 27px; }
+  body.readme .facts { margin-top: 24px; font-size: 18px; }
+  body.readme .prompt { display: none; }
+  body.readme .copy { left: 80px; }
+
+  /* The pocket with sheets tucked in */
+  .art { position: absolute; right: 70px; bottom: -6px; width: 470px; height: 560px; }
+  body.readme .art { right: 96px; bottom: 22px; transform: scale(0.64); transform-origin: bottom right; }
+  .card {
+    position: absolute; width: 250px; height: 300px; border-radius: 14px; background: #fff;
+    border: 1px solid var(--rule); box-shadow: 0 18px 40px -24px rgba(16, 22, 29, 0.45);
+    padding: 0 20px; overflow: hidden;
+  }
+  .card::before { content: ""; display: block; height: 8px; margin: 0 -20px 18px; background: var(--c); }
+  .card h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .card pre { font-family: "IBM Plex Mono", monospace; font-size: 14px; line-height: 1.75; color: var(--ink); }
+  .card .k { color: #7a4fb0; } .card .s { color: #24812a; } .card .n { color: #c25e00; } .card .c { color: #6b7682; }
+  .c1 { left: 6px; top: 44px; transform: rotate(-11deg); }
+  .c2 { left: 112px; top: 4px; transform: rotate(0.5deg); }
+  .c3 { left: 222px; top: 44px; transform: rotate(11deg); }
+  .pocket { position: absolute; left: 0; bottom: 0; width: 470px; height: 380px; filter: drop-shadow(0 24px 30px rgba(31, 119, 180, 0.28)); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="copy">
+    <div class="mark">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M9 7h46a2 2 0 0 1 2 2v30.6a3 3 0 0 1-1.3 2.5L33.7 57.3a3 3 0 0 1-3.4 0L8.3 42.1A3 3 0 0 1 7 39.6V9a2 2 0 0 1 2-2z" fill="#1f77b4"/>
+        <path d="M12.5 15.5h39M12.5 11.5v27.2L32 52.4l19.5-13.7V11.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="2.6 2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 23.5l6 5.5-6 5.5" stroke="#fff"/><path d="M27 23.5l6 5.5-6 5.5" stroke="#fff"/><path d="M36 23.5l6 5.5-6 5.5" stroke="#ff9a3c"/>
+        </g>
+      </svg>
+      <h1>Pocket ML</h1>
+    </div>
+    <p class="tag">Python ML cheat sheets<br />that actually run.</p>
+    <div class="facts">
+      <span style="--c: var(--blue)"><i></i>16 sheets</span>
+      <span style="--c: var(--orange)"><i></i>NumPy to PyTorch</span>
+      <span style="--c: var(--green)"><i></i>Every snippet tested</span>
+    </div>
+    <div class="prompt"><b>&gt;&gt;&gt;</b> search("early stopping")</div>
+  </div>
+
+  <div class="art" aria-hidden="true">
+    <div class="card c1" style="--c: var(--blue)">
+      <h2>NumPy</h2>
+      <pre>a.reshape(<span class="n">3</span>, -<span class="n">1</span>)
+X.mean(axis=<span class="n">0</span>)
+np.where(a &gt; <span class="n">0</span>, a, <span class="n">0</span>)
+A @ v</pre>
+    </div>
+    <div class="card c2" style="--c: var(--green)">
+      <h2>sklearn</h2>
+      <pre>pipe.fit(X_tr, y_tr)
+cross_val_score(
+  pipe, X, y,
+  scoring=<span class="s">"roc_auc"</span>)</pre>
+    </div>
+    <div class="card c3" style="--c: var(--purple)">
+      <h2>PyTorch</h2>
+      <pre>opt.zero_grad()
+loss.backward()
+opt.step()
+<span class="c"># that's the loop</span></pre>
+    </div>
+    <svg class="pocket" viewBox="0 0 470 380">
+      <path d="M14 0h442a14 14 0 0 1 14 14v226a20 20 0 0 1-8.6 16.4L246.4 372a20 20 0 0 1-22.8 0L8.6 256.4A20 20 0 0 1 0 240V14A14 14 0 0 1 14 0z" fill="#1f77b4"/>
+      <path d="M26 38h418M26 14v222l209 120 209-120V14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="11 10" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M138 128l40 38-40 38" stroke="#fff"/>
+        <path d="M208 128l40 38-40 38" stroke="#fff"/>
+        <path d="M278 128l40 38-40 38" stroke="#ff9a3c"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<script>
+  // banner.html#readme -> 1280x400, otherwise 1280x640
+  if (location.hash === "#readme") document.body.classList.add("readme");
+</script>
+</body>
+</html>
