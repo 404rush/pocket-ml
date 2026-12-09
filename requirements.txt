@@ -14,5 +14,5 @@ catboost>=1.2
 shap>=0.46
 umap-learn>=0.5
 missingno>=0.5
-openpyxl>=3.1
+openpyxl>=3.1.5
 pyarrow>=15
