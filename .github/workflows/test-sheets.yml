@@ -1,4 +1,4 @@
-# Runs every code block in every cheat sheet.
+# Runs every code block in every cheat sheet and project, solutions included.
 # Weekly runs catch new deprecations in the libraries even when nothing here changed.
 name: Test sheets
 
@@ -36,10 +36,15 @@ jobs:
             requirements.txt
             requirements-dl.txt
 
+      - uses: actions/setup-java@v4      # Spark, for the big data sheet
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Install libraries
         run: |
           python -m pip install --upgrade pip
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt -r requirements-dl.txt
 
       - name: Run every sheet

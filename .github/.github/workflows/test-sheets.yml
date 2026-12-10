@@ -1,0 +1,54 @@
+# Runs every code block in every cheat sheet and project, solutions included.
+# Weekly runs catch new deprecations in the libraries even when nothing here changed.
+name: Test sheets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"   # Mondays 04:17 UTC
+  workflow_dispatch:
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check site files and config
+        run: python tests/check_site.py
+
+  sheets:
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dl.txt
+
+      - uses: actions/setup-java@v4      # Spark, for the big data sheet
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install libraries
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt -r requirements-dl.txt
+
+      - name: Run every sheet
+        env:
+          MPLBACKEND: Agg
+          TF_CPP_MIN_LOG_LEVEL: "3"
+        run: python tests/run_sheets.py
