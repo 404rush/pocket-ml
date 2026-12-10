@@ -1,5 +1,5 @@
 # Deep learning sheets (Keras and PyTorch). CPU builds are enough to run the tests.
 tensorflow>=2.16
 keras>=3.0
-torch>=2.4
+torch>=2.15.0
 torchvision>=0.19
