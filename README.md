@@ -17,18 +17,23 @@
 
 ---
 
-Pocket ML is sixteen Python ML cheat sheets, from NumPy and pandas to PyTorch, plus a website to search them. Every code block runs on current library versions, and CI runs all of them on every change and once a week. That means you can paste any snippet into a notebook and it works.
+Pocket ML is 25 Python ML cheat sheets and 11 hands-on projects that take you from your first line of Python to a model running behind an API, plus a website that lays them out as an eight-stage learning path. Every code block is followed by a short explanation of what it does, every sheet ends with exercises, and every project comes with a full solution. CI re-runs the code, solutions included, on every change and once a week against the newest library versions, so you can paste a snippet into a notebook and it works.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Searching for groupby, opening the pandas GroupBy section, copying a snippet and switching to dark mode" width="900" />
+  <img src="assets/demo.gif" alt="Ticking off a sheet on the learning path, searching for groupby, copying a snippet, reading its explanation and switching to dark mode" width="900" />
 </p>
 
 ## Features
 
+- **A path from zero.** The home page is an eight-stage learning path, from Python basics to production and interviews, with a time estimate for each stage. Tick sheets off as you finish them and the site remembers where you got to (in your browser, nothing is sent anywhere).
+- **Practice, not just reading.** Every sheet ends with five or six exercises. Each has a hidden solution with an explanation and a check block that tells you whether your own answer is right.
+- **Projects with solutions.** Six guided projects, one per stage, build from a command-line app to a churn model shipped as a tested API with a Docker image and drift monitoring. Five challenge projects give you a brief and milestones, with solutions to compare against.
+- **Know when you're ready.** Each stage lists the skills you should have before moving on, and free courses for going deeper.
+- **Every block explained.** A "How it works" note under each code block walks through what the code does and why, so the sheets teach as well as remind.
 - **Code that runs.** Each sheet starts with a small Setup block of sample data, so the whole sheet runs top to bottom. Deprecation warnings count as test failures, so outdated APIs get caught.
-- **Search everything.** Press `/` or `Ctrl+K` to search the headings and code of all sixteen sheets, then jump straight to the matching section.
+- **Search everything.** Press `/` or `Ctrl+K` to search the headings and code of every sheet and project, then jump straight to the matching section.
 - **Built for lookup.** Copy buttons on every block, an outline of the current sheet, links to individual sections, and "Which one when?" tables where there's a real choice to make.
-- **Common Mistakes.** Every sheet ends with the errors people actually make, like data leakage, wrong metrics and pandas 3 surprises.
+- **Common Mistakes.** Every sheet has a section on the errors people actually make, like data leakage, wrong metrics and pandas 3 surprises.
 - **Light, dark, mobile and print.** The site follows your system theme, works on a phone, and prints a clean copy of any sheet.
 - **No build step.** The website is one static `index.html` that reads the Markdown files directly, and it deploys to Vercel as-is.
 
@@ -36,8 +41,8 @@ Pocket ML is sixteen Python ML cheat sheets, from NumPy and pandas to PyTorch, p
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screenshots/home-light.png" alt="Home page in light mode with the sheets grouped by topic" /></td>
-    <td width="50%"><img src="assets/screenshots/sheet-dark.png" alt="Model Evaluation sheet in dark mode with the on-this-page outline" /></td>
+    <td width="50%"><img src="assets/screenshots/home-light.png" alt="Home page in light mode showing the learning path and progress" /></td>
+    <td width="50%"><img src="assets/screenshots/sheet-dark.png" alt="Docker section of the MLOps sheet in dark mode, with the How it works panel under each block" /></td>
   </tr>
   <tr>
     <td><img src="assets/screenshots/search.png" alt="Search dialog showing window functions results from pandas and SQL" /></td>
@@ -47,48 +52,85 @@ Pocket ML is sixteen Python ML cheat sheets, from NumPy and pandas to PyTorch, p
 
 ## What's Inside
 
-### Start here
+Read the stages in order if you're starting out, at about 10 hours a week; the whole path takes roughly seven to ten months. For each sheet: read it, run the code, then do the exercises without looking at the solutions. Finish each stage with its project. If you already know the basics, jump straight to the sheet you need.
+
+### 1. Python basics
 
 | Sheet | What you'll find |
 |-------|------------------|
-| [ML Project Workflow](cheatsheets/16_ml_workflow.md) | The full path from framing a problem to a saved model, a leakage checklist and a debugging table |
+| [Python Fundamentals](cheatsheets/17_python_fundamentals.md) | Types, strings, lists, dicts, loops, comprehensions, functions, errors, files, classes |
+| [Command Line, Git & Jupyter](cheatsheets/18_command_line_git_jupyter.md) | Terminal basics, virtual environments, Git and GitHub, notebooks, turning a notebook into a script |
+| **Project:** [Expense Tracker](projects/p01_expense_tracker.md) | A tested command-line app with subcommands, JSON storage and reports |
 
-### Foundations
+### 2. Working with data
 
 | Sheet | What you'll find |
 |-------|------------------|
 | [NumPy](cheatsheets/01_numpy.md) | Arrays, axes, broadcasting, views vs copies, linear algebra, random generators |
 | [Pandas](cheatsheets/02_pandas.md) | Selecting, groupby, merges, reshaping, strings, dates, method chaining, pandas 3 changes |
 | [Matplotlib & Seaborn](cheatsheets/04_matplotlib_seaborn.md) | Which chart when, subplots, annotations, ML diagnostic plots |
-| [Statistics for ML](cheatsheets/09_statistics_for_ml.md) | Distributions, hypothesis tests, confidence intervals, A/B tests, regression inference |
-
-### Data
-
-| Sheet | What you'll find |
-|-------|------------------|
 | [SQL for Data Science](cheatsheets/11_sql_data_science.md) | Joins, CTEs, window functions, analytics queries, a SQL to pandas table |
 | [Regex for Data Cleaning](cheatsheets/10_regex_data_cleaning.md) | Syntax, groups, lookarounds, pandas `.str` cleaning and extraction recipes |
-| [Data Preprocessing](cheatsheets/05_data_preprocessing.md) | Imputation, outliers, scaling, encoding, class imbalance, all without leakage |
-| [Feature Engineering](cheatsheets/06_feature_engineering.md) | Ratios, group aggregates, dates, lags, geo and text features, PCA, selection |
+| **Project:** [Sales Data Analysis](projects/p02_sales_analysis.md) | Clean a messy orders export, answer business questions in pandas and SQL, chart and summarise |
 
-### Models
+### 3. Maths & statistics
 
 | Sheet | What you'll find |
 |-------|------------------|
+| [Math for ML](cheatsheets/19_math_for_ml.md) | Vectors, matrices, linear regression and PCA from scratch, gradients, gradient descent, activations and losses, probability, all in NumPy |
+| [Statistics for ML](cheatsheets/09_statistics_for_ml.md) | Distributions, hypothesis tests, confidence intervals, A/B tests, regression inference |
+| **Project:** [A/B Test Analysis](projects/p03_ab_test.md) | Power, sample ratio checks, intervals, segments with corrections, why peeking fails, a decision memo |
+
+### 4. Preparing data
+
+| Sheet | What you'll find |
+|-------|------------------|
+| [Data Preprocessing](cheatsheets/05_data_preprocessing.md) | Imputation, outliers, scaling, encoding, class imbalance, all without leakage |
+| [Feature Engineering](cheatsheets/06_feature_engineering.md) | Ratios, group aggregates, dates, lags, geo and text features, PCA, selection |
+| [Big Data: Polars, DuckDB & Spark](cheatsheets/23_big_data.md) | Lazy queries in Polars, SQL on Parquet files with DuckDB, PySpark DataFrames, when to reach for which |
+| **Challenge:** [Clean a Messy Customer File](projects/p04_messy_data.md) | Duplicates, mixed date formats, income strings, a cleaning log and a validation schema |
+
+### 5. Machine learning
+
+| Sheet | What you'll find |
+|-------|------------------|
+| [ML Project Workflow](cheatsheets/16_ml_workflow.md) | The full path from framing a problem to a saved model, a leakage checklist and a debugging table |
 | [Scikit-learn](cheatsheets/03_scikit_learn.md) | Estimator API, model guide, pipelines, cross-validation, tuning, clustering |
 | [Model Evaluation](cheatsheets/07_model_evaluation.md) | Which metric when, threshold tuning, calibration, model comparison, SHAP |
 | [XGBoost / LightGBM / CatBoost](cheatsheets/12_xgboost_lightgbm_catboost.md) | Early stopping, categoricals, imbalance, tuning order, monotonic constraints |
+| [Unsupervised Learning](cheatsheets/20_unsupervised_learning.md) | K-means, DBSCAN, hierarchical clustering, Gaussian mixtures, choosing k, PCA, UMAP, anomaly detection |
 | [Time Series](cheatsheets/14_time_series.md) | Resampling, decomposition, stationarity, ETS, SARIMA, ML forecasting |
-| [NLP & Text](cheatsheets/15_nlp_text.md) | Cleaning, TF-IDF pipelines, similarity, topics, embeddings, Hugging Face |
+| **Project:** [Customer Churn Model](projects/p05_churn_model.md) | Baselines, cross-validated model choice, a profit-based threshold, explanations, a saved model |
+| **Challenge:** [Customer Segmentation](projects/p06_segmentation.md) | RFM features, choosing k, stability checks and a segment playbook |
+| **Challenge:** [Demand Forecasting](projects/p07_forecasting.md) | A backtest, seasonal baselines, Holt-Winters and a calendar-aware boosting model with a range |
 
-### Deep learning
+### 6. Deep learning
 
 | Sheet | What you'll find |
 |-------|------------------|
-| [Keras](cheatsheets/08_deep_learning_keras.md) | Keras 3 APIs, callbacks, CNNs, RNNs, transformers, transfer learning, saving |
 | [PyTorch](cheatsheets/13_pytorch.md) | Tensors, autograd, `nn.Module`, the training loop, DataLoaders, saving |
+| [Keras](cheatsheets/08_deep_learning_keras.md) | Keras 3 APIs, callbacks, CNNs, RNNs, transformers, transfer learning, saving |
+| [Computer Vision](cheatsheets/21_computer_vision.md) | Image tensors, torchvision transforms and augmentation, a CNN from scratch, transfer learning, detection |
+| [NLP & Text](cheatsheets/15_nlp_text.md) | Cleaning, TF-IDF pipelines, similarity, topics, embeddings, Hugging Face |
+| [LLMs & RAG](cheatsheets/22_llms_and_rag.md) | Calling an LLM API, prompt templates, chunking, vector search with FAISS, a RAG pipeline and its evaluation, structured output, tool use |
+| **Project:** [Handwritten Digit Classifier](projects/p08_digit_classifier.md) | A PyTorch CNN with augmentation and early stopping, error analysis, a prediction function |
+| **Challenge:** [Support Ticket Router](projects/p09_ticket_router.md) | Text classification, an urgency detector with a recall target, a human-review fallback |
+| **Challenge:** [Ask the Cheat Sheets](projects/p10_ask_the_sheets.md) | RAG over Pocket ML itself: chunking, retrieval evaluation, an improvement you can prove, cited answers |
 
-File numbers are permanent IDs, not reading order, so links to a sheet never break. New to ML? Start with the workflow sheet and go down the groups.
+### 7. Production
+
+| Sheet | What you'll find |
+|-------|------------------|
+| [Deploying Models & MLOps](cheatsheets/24_deploying_models_mlops.md) | Saving models with metadata, MLflow tracking, a FastAPI service, Docker, batch scoring, data validation, tests, CI and drift checks |
+| **Project:** [Ship the Churn Model](projects/p11_ship_the_model.md) | Training script with MLflow, a tested FastAPI service, a batch job, a quality gate, Docker, CI and a drift report |
+
+### 8. Getting hired
+
+| Sheet | What you'll find |
+|-------|------------------|
+| [ML Interview Prep](cheatsheets/25_ml_interview_prep.md) | Python, pandas and SQL questions with solutions, ML and statistics answers, logistic regression and k-means from scratch, system design, portfolio and resume advice |
+
+File numbers are permanent IDs, not reading order, so links to a sheet never break. On the site, each stage also lists the skills to check before moving on and free courses for going deeper.
 
 ## Quick Start
 
@@ -128,17 +170,18 @@ If your site ends up on a different address, update the `og:url` and `og:image` 
 
 ## Tested Code
 
-[`tests/run_sheets.py`](tests/run_sheets.py) pulls every Python block out of each sheet and runs them in order, one sheet per process. A block fails if it raises an error **or** a deprecation or future warning.
+[`tests/run_sheets.py`](tests/run_sheets.py) pulls every Python block out of each sheet and project, exercise solutions included, and runs them in order, one file per process. A block fails if it raises an error **or** a deprecation or future warning, whether from its own code or from scikit-learn, XGBoost, LightGBM, CatBoost or UMAP about how they're called. The Spark examples also need Java 17 or newer.
 
 ```bash
 pip install -r requirements.txt -r requirements-dl.txt
-python tests/run_sheets.py          # every sheet
+python tests/run_sheets.py          # every sheet and project
 python tests/run_sheets.py 02 13    # only pandas and PyTorch
+python tests/run_sheets.py p05      # only the churn project
 ```
 
-A few blocks need a model download, a GPU or your own files. They're marked `<!-- norun -->` in the Markdown, shown with a note on the site, and skipped by the test.
+Some blocks need an API key, a model download, a GPU, a server or your own files. They're marked `<!-- norun -->` in the Markdown, shown with a note on the site, and skipped by the test.
 
-Last full run: Python 3.13, NumPy 2.5, pandas 3.1, scikit-learn 1.9, SciPy 1.18, statsmodels 0.15, Matplotlib 3.11, seaborn 0.13, XGBoost 3.4, LightGBM 4.7, CatBoost 1.2, SHAP 0.54, Keras 3.16 (TensorFlow 2.22) and PyTorch 2.15.
+Last full run: Python 3.13, NumPy 2.5, pandas 3.1, scikit-learn 1.9, SciPy 1.18, statsmodels 0.15, Matplotlib 3.11, seaborn 0.13, XGBoost 3.4, LightGBM 4.7, CatBoost 1.2, SHAP 0.54, Polars 2.2, DuckDB 2.0, PySpark 4.3, FAISS 1.16, MLflow 3.18, FastAPI 0.166, pandera 0.36, Keras 3.16 (TensorFlow 2.22), PyTorch 2.15 and torchvision 0.29.
 
 ## Project Structure
 
@@ -148,12 +191,14 @@ pocket-ml/
 ├── 404.html                not-found page
 ├── site.webmanifest        app name and icons
 ├── vercel.json             headers and settings for Vercel
-├── cheatsheets/            the 16 sheets, plain Markdown
+├── cheatsheets/            the 25 sheets, plain Markdown, each ending with exercises
+├── projects/               11 projects with solutions
 ├── assets/
 │   ├── brand/              logo, favicon, banner, social preview (+ banner.html source)
 │   ├── screenshots/        images used in this README
 │   └── demo.gif
-├── tests/run_sheets.py     runs every code block in every sheet
+├── tests/run_sheets.py     runs every code block in every sheet and project
+├── tests/check_site.py     checks links, file lists, walkthroughs and exercises
 ├── scripts/render_brand.py re-renders the banner PNGs from banner.html
 ├── app.py                  optional Gradio viewer
 ├── requirements.txt        libraries the sheets use
@@ -170,7 +215,7 @@ pocket-ml/
 | README banner (1280×400) | [`assets/brand/banner.png`](assets/brand/banner.png) |
 | Social preview (1280×640) | [`assets/brand/social-preview.png`](assets/brand/social-preview.png) |
 
-The logo is a jeans pocket holding Python's `>>>` prompt. Colors come from Matplotlib's default `tab10` palette: blue `#1f77b4` for the brand, and blue, orange, green, purple and cyan for the sheet groups. Type is IBM Plex Sans and IBM Plex Mono.
+The logo is a jeans pocket holding Python's `>>>` prompt. Colors come from Matplotlib's default `tab10` palette: blue `#1f77b4` for the brand, and one tab10 color for each of the eight learning-path stages. Type is IBM Plex Sans and IBM Plex Mono.
 
 To use the social preview on GitHub, open **Settings → General → Social preview** and upload `assets/brand/social-preview.png`.
 

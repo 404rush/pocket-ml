@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the sheets
+    url: https://pocket-ml.vercel.app
+    about: Search all the sheets and projects before opening an issue.

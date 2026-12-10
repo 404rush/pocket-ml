@@ -6,6 +6,47 @@ All notable changes to Pocket ML. Dates are in YYYY-MM-DD format.
 
 Nothing yet.
 
+## 2.2.0 (2026-12-10)
+
+Practice material, so the path covers doing as well as reading.
+
+### Added
+
+- Exercises at the end of all 25 sheets: five or six each, with a hidden solution, an explanation and a check block that tells you whether your own answer is right.
+- Eleven projects with solutions. Six guided projects, one per stage: Expense Tracker, Sales Data Analysis, A/B Test Analysis, Customer Churn Model, Handwritten Digit Classifier and Ship the Churn Model. Five challenges: Clean a Messy Customer File, Customer Segmentation, Demand Forecasting, Support Ticket Router and Ask the Cheat Sheets.
+- A new sheet, **ML Interview Prep**, in a new eighth stage, "Getting hired".
+- For every stage on the home page: a time estimate, a "ready to move on when you can" checklist and free courses for going deeper.
+- `tests/check_site.py` now checks that every code block has a walkthrough and every sheet has at least five exercises.
+
+### Changed
+
+- The test harness runs `projects/` as well as `cheatsheets/`, solutions included, and keeps MLflow from making network calls.
+- Deprecation warnings that scikit-learn, XGBoost, LightGBM, CatBoost and UMAP raise about how they're called now fail the tests. Before, only warnings raised in the sheet's own code did, so a few outdated calls slipped through. Those are fixed:
+  - LightGBM: `eval_X` and `eval_y` instead of `eval_set` (needs LightGBM 4.7).
+  - scikit-learn: `SVC` without `probability=True`, `l1_ratio=1.0` instead of `penalty="l1"`, `TargetEncoder(cv=...)` instead of `random_state`, and an explicit `copy` for `HDBSCAN` (needs scikit-learn 1.9).
+  - UMAP: an explicit `compatibility_layout` (needs umap-learn 0.6).
+
+## 2.1.0 (2026-12-09)
+
+Enough material to go from no Python at all to a deployed model.
+
+### Added
+
+- Eight new sheets: **Python Fundamentals**, **Command Line, Git & Jupyter**, **Math for ML**, **Unsupervised Learning**, **Computer Vision**, **LLMs & RAG**, **Big Data: Polars, DuckDB & Spark** and **Deploying Models & MLOps**.
+- A **How it works** explanation after every code block in all 24 sheets. The site shows it as a panel attached to the block.
+- A new home page: a seven-stage learning path from Python basics to production, with checkboxes, a progress bar and a "Continue" button. Progress is kept in the browser.
+- A "Mark as done" button at the end of each sheet, and ticks for finished sheets in the sidebar.
+- New libraries in `requirements.txt` for the new sheets, and Java in CI for Spark.
+
+### Changed
+
+- The sidebar and the Gradio app follow the learning path instead of the old topic groups.
+
+### Fixed
+
+- The `/` search shortcut works again after ticking a checkbox.
+- Regex sheet: "Gotchas" renamed to Common Mistakes, so every sheet ends the same way. The ML Project Workflow sheet gained its missing Common Mistakes section.
+
 ## 2.0.0 (2026-12-09)
 
 The project's relaunch as Pocket ML.

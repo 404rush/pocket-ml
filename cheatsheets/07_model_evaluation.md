@@ -26,6 +26,12 @@ y_prob = model.predict_proba(X_test)[:, 1]     # probability of the positive cla
 class_names = ["negative", "positive"]
 ```
 
+**How it works**
+
+- We create an imbalanced problem (85% negatives, 15% positives), where accuracy alone misleads, so the evaluation tools have something to reveal.
+- A random forest is trained on 75% of the rows and evaluated on the rest.
+- `y_pred` holds hard labels using the default 0.5 cut-off; `y_prob` holds the probability of the positive class, which most good metrics need.
+
 ---
 
 ## The Confusion Matrix
@@ -43,6 +49,12 @@ tn, fp, fn, tp = cm.ravel()                    # binary only
 ConfusionMatrixDisplay(cm, display_labels=class_names).plot(cmap="Blues")
 ConfusionMatrixDisplay.from_predictions(y_test, y_pred, normalize="true")   # row percentages
 ```
+
+**How it works**
+
+- `confusion_matrix` counts the four outcomes: true negatives, false positives, false negatives and true positives. Every classification metric is built from these four numbers.
+- `.ravel()` flattens the 2x2 matrix so you can unpack the counts by name (binary problems only).
+- `ConfusionMatrixDisplay` draws it as a coloured grid; `normalize="true"` shows each row as percentages, so you can read the share of each real class that was caught.
 
 ---
 
@@ -68,6 +80,15 @@ print(f"Brier score:       {brier_score_loss(y_test, y_prob):.3f}")
 
 print(classification_report(y_test, y_pred, target_names=class_names, digits=3))
 ```
+
+**How it works**
+
+- Each line computes one metric from the same predictions; the table below says what each one answers.
+- `balanced_accuracy` averages the recall of each class, so it isn't fooled by imbalance.
+- `fbeta_score(beta=2)` weighs recall twice as much as precision, for cases where missing a positive is worse.
+- **MCC** uses all four confusion-matrix cells and stays meaningful on imbalanced data.
+- ROC-AUC, PR-AUC, log loss and Brier score use the **probabilities**, so they judge ranking and confidence, not just the labels at 0.5.
+- `classification_report` prints precision, recall and F1 for every class in one table.
 
 | Metric | Formula | Answers |
 |--------|---------|---------|
@@ -116,6 +137,12 @@ RocCurveDisplay.from_estimator(model, X_test, y_test, ax=ax, name="Random forest
 RocCurveDisplay.from_estimator(lr, X_test, y_test, ax=ax, name="Logistic regression")
 ```
 
+**How it works**
+
+- A **ROC curve** plots the true positive rate against the false positive rate for every possible threshold. The area under it (ROC-AUC) is the chance that a random positive scores higher than a random negative.
+- A **precision-recall curve** shows the trade-off that matters when positives are rare. `plot_chance_level=True` draws what random guessing would score.
+- Drawing several models on the same axes (`ax=ax`) compares them over all thresholds at once.
+
 ---
 
 ## Choosing a Threshold
@@ -152,6 +179,15 @@ t_cost = min(costs)[1]
 y_pred_custom = (y_prob >= best_t).astype(int)     # apply to test once, at the end
 ```
 
+**How it works**
+
+- `TunedThresholdClassifierCV` searches for the threshold that maximises a metric (here F1) using internal cross-validation, then applies it automatically when predicting.
+- The manual version uses `cross_val_predict` to get **out-of-fold** probabilities for the training rows, so no row is scored by a model that saw it.
+- `precision_recall_curve` returns precision and recall at every threshold. F1 is computed for each, and `argmax` picks the best.
+- The second rule finds the threshold with the highest recall while keeping precision at least 0.8, a typical business requirement.
+- The cost-based rule tries 91 thresholds and picks the one with the lowest total cost, here a missed positive costs 10 and a false alarm costs 1.
+- Only the final line touches the test set, applying the chosen threshold once.
+
 ---
 
 ## Multiclass Metrics
@@ -171,6 +207,12 @@ f1_score(ym_te, ym_pred, average=None)         # one score per class
 roc_auc_score(ym_te, ym_prob, multi_class="ovr", average="macro")
 ConfusionMatrixDisplay.from_predictions(ym_te, ym_pred, normalize="true")
 ```
+
+**How it works**
+
+- `average="macro"` averages per-class scores equally, so small classes count as much as large ones; `weighted` weights by class size; `micro` pools all predictions and equals accuracy here; `None` returns one score per class.
+- `multi_class="ovr"` computes ROC-AUC for each class against the rest and averages.
+- The normalised confusion matrix shows which classes get confused with which.
 
 ---
 
@@ -202,6 +244,13 @@ PredictionErrorDisplay.from_predictions(yr_te, yr_pred, kind="residual_vs_predic
 fig.tight_layout()
 ```
 
+**How it works**
+
+- We shift the target so it's always positive, because MAPE divides by the true value and would explode near zero.
+- **MAE** is the average size of errors, in the target's units; **RMSE** squares errors first, so big misses count much more; **MedAE** is the typical error, ignoring outliers.
+- **R²** is the share of variance explained. **MAPE** is the average percentage error, and **WMAPE** divides total error by total actual, which stays stable when some values are small.
+- `PredictionErrorDisplay` plots actual vs predicted (points should hug the diagonal) and residuals vs predicted (should be a shapeless cloud around 0).
+
 | Metric | Units | Use when |
 |--------|-------|----------|
 | MAE | Target units | Errors cost proportionally, outliers shouldn't dominate |
@@ -230,6 +279,12 @@ for m in ["f1", "roc_auc", "average_precision"]:
     tr, te = res[f"train_{m}"], res[f"test_{m}"]
     print(f"{m:18s} train {tr.mean():.3f}  val {te.mean():.3f} ± {te.std():.3f}")
 ```
+
+**How it works**
+
+- `StratifiedKFold` with `shuffle=True` makes 5 folds that each keep the class balance.
+- `cross_validate` returns train and validation scores for every fold and metric. Printing mean ± standard deviation shows both performance and how much it varies.
+- The table that follows turns the train/validation gap into a diagnosis: both low means underfitting, a large gap means overfitting.
 
 | Train score | Validation score | Diagnosis | Try |
 |-------------|------------------|-----------|-----|
@@ -264,6 +319,13 @@ ax.boxplot(list(scores.values()), tick_labels=list(scores.keys()))   # "labels="
 ax.set_ylabel("PR-AUC (5-fold CV)")
 ```
 
+**How it works**
+
+- A baseline (`DummyClassifier`) is included so every model's score has a reference point.
+- Models that need scaled inputs (logistic regression, SVM) are wrapped in a pipeline with `StandardScaler`.
+- Every model is scored on the **same** `cv` folds, so differences come from the models, not from luck in the splits.
+- The summary table shows mean and spread, and the box plot shows all fold scores. `tick_labels` names the boxes (the old `labels` argument was renamed).
+
 Use the same `cv` object for every model so they see identical folds. If two models' fold scores overlap heavily, pick the simpler one.
 
 ---
@@ -285,6 +347,12 @@ calibrated = CalibratedClassifierCV(
 brier_score_loss(y_test, calibrated.predict_proba(X_test)[:, 1])
 ```
 
+**How it works**
+
+- `CalibrationDisplay` bins predictions by probability and plots the actual share of positives in each bin. A calibrated model lies on the diagonal.
+- `CalibratedClassifierCV` learns a correction on top of the model using cross-validation: `"sigmoid"` (Platt scaling) fits an S-curve and suits small data, `"isotonic"` fits any increasing curve and needs more data.
+- The Brier score (mean squared error of probabilities) should drop after calibration.
+
 ---
 
 ## Explaining Models
@@ -299,6 +367,12 @@ pd.Series(perm.importances_mean, index=X.columns).sort_values(ascending=False).h
 PartialDependenceDisplay.from_estimator(model, X_test, features=["f0", "f1"], kind="both",
                                         subsample=200, random_state=0)
 ```
+
+**How it works**
+
+- `permutation_importance` shuffles one feature at a time on the test set and measures how much the average-precision score drops; bigger drops mean the model relies on that feature more.
+- `n_repeats=10` repeats each shuffle to average out randomness.
+- `PartialDependenceDisplay` with `kind="both"` shows the average effect of a feature (the thick line) and individual rows (thin lines), revealing whether the effect is the same for everyone.
 
 ### SHAP (`pip install shap`)
 
@@ -315,6 +389,14 @@ shap.plots.waterfall(sv[0], show=False)          # why did row 0 get its score?
 shap.plots.scatter(sv[:, "f0"], color=sv, show=False)   # dependence on one feature
 ```
 
+**How it works**
+
+- **SHAP** explains each prediction as a sum of contributions, one per feature, relative to the average prediction.
+- `shap.Explainer(model, X_train)` picks a suitable algorithm and uses the training data as the background.
+- The **beeswarm** plot shows every row: features ranked by importance, position showing whether they push the prediction up or down, colour showing the feature's value. The **bar** plot shows average importance.
+- The **waterfall** plot explains one prediction step by step, ideal for telling someone why their case was scored as it was.
+- `show=False` lets you save or adjust the figure before it appears.
+
 For a random forest classifier, SHAP returns one set of values per class. Select the positive class with `sv[..., 1]`.
 
 ---
@@ -328,3 +410,203 @@ For a random forest classifier, SHAP returns one set of values per class. Select
 - Trusting a single train/test split on small data. Use cross-validation.
 - `CalibratedClassifierCV(method="platt")` is not valid. Platt scaling is `method="sigmoid"`.
 - `mean_squared_error(..., squared=False)` was removed. Use `root_mean_squared_error`.
+
+---
+
+## Exercises
+
+Try each one yourself before opening the solution. When you have an answer, run the check block under the exercise: it prints ✓ if your answer is right. Run this block first. It trains a model on an imbalanced problem and gives you its validation and test predictions.
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+eX, ey = make_classification(n_samples=4000, n_features=12, n_informative=5, weights=[0.9, 0.1],
+                             flip_y=0.02, random_state=3)
+eX_tr, eX_rest, ey_tr, ey_rest = train_test_split(eX, ey, test_size=0.5, stratify=ey, random_state=3)
+eX_val, eX_te, ey_val, ey_te = train_test_split(eX_rest, ey_rest, test_size=0.5, stratify=ey_rest, random_state=3)
+clf = LogisticRegression(max_iter=1000).fit(eX_tr, ey_tr)
+p_val = clf.predict_proba(eX_val)[:, 1]
+p_te = clf.predict_proba(eX_te)[:, 1]
+ey_val.mean().round(3)
+```
+
+**How it works**
+
+- About 10% of cases are positive, like fraud, churn or disease. Half the rows train the model, a quarter are validation (for choosing a threshold) and a quarter are test (for the final number).
+- `p_val` and `p_te` are predicted probabilities of the positive class. The exercises turn them into decisions.
+
+### 1. Metrics from the confusion matrix
+
+Using the default threshold of 0.5 on `p_val`, compute the confusion-matrix counts `tn, fp, fn, tp`, then `precision` and `recall` from those counts by hand.
+
+<details>
+<summary>Solution</summary>
+
+```python
+from sklearn.metrics import confusion_matrix
+
+pred_val = (p_val >= 0.5).astype(int)
+tn, fp, fn, tp = confusion_matrix(ey_val, pred_val).ravel()
+precision = tp / (tp + fp)
+recall = tp / (tp + fn)
+(tn, fp, fn, tp), round(precision, 3), round(recall, 3)
+```
+
+**How it works**
+
+- `confusion_matrix(...).ravel()` returns the four counts in the order true negatives, false positives, false negatives, true positives (for labels 0 and 1).
+- Precision: of the cases we flagged, how many were right. Recall: of the real positives, how many we caught.
+- With 10% positives, accuracy can be above 90% while recall is poor. The counts show you what accuracy hides.
+
+</details>
+
+```python
+# Check your answer
+from sklearn.metrics import precision_score, recall_score
+assert tn + fp + fn + tp == len(ey_val)
+assert np.isclose(precision, precision_score(ey_val, pred_val)) and np.isclose(recall, recall_score(ey_val, pred_val))
+print("✓ Correct")
+```
+
+### 2. A threshold for a recall target
+
+The business needs to catch at least 80% of positives. On the validation set, find the highest threshold that still gives recall ≥ 0.8, and store it in `thr_80`. Then store the precision at that threshold in `prec_at_80`.
+
+<details>
+<summary>Solution</summary>
+
+```python
+from sklearn.metrics import precision_recall_curve
+
+prec, rec, thr = precision_recall_curve(ey_val, p_val)
+ok = rec[:-1] >= 0.8                  # the last precision/recall pair has no threshold
+thr_80 = thr[ok].max()
+prec_at_80 = prec[:-1][ok][thr[ok].argmax()]
+round(thr_80, 3), round(prec_at_80, 3)
+```
+
+**How it works**
+
+- `precision_recall_curve` tries every useful threshold and returns precision and recall for each. Raising the threshold flags fewer cases: precision goes up, recall goes down.
+- The highest threshold that still meets the recall target gives you the best precision you can get at that recall.
+- Choose the threshold on validation data, then report test-set metrics at that threshold. Tuning it on the test set makes the reported numbers too good.
+
+</details>
+
+```python
+# Check your answer
+assert recall_score(ey_val, (p_val >= thr_80).astype(int)) >= 0.8
+assert recall_score(ey_val, (p_val >= thr_80 + 1e-6).astype(int)) < 0.8 or thr_80 >= p_val.max(), "Pick the highest threshold that keeps recall ≥ 0.8"
+assert np.isclose(prec_at_80, precision_score(ey_val, (p_val >= thr_80).astype(int)))
+print("✓ Correct")
+```
+
+### 3. A threshold that minimises cost
+
+A missed positive costs 50 and a false alarm costs 5. Try thresholds from 0.01 to 0.99 in steps of 0.01 on the validation set and store the cheapest in `best_thr`. Then store the total cost on the test set at that threshold in `test_cost`.
+
+<details>
+<summary>Solution</summary>
+
+```python
+def total_cost(y_true, prob, threshold, fn_cost=50, fp_cost=5):
+    pred = prob >= threshold
+    fn = ((y_true == 1) & ~pred).sum()
+    fp = ((y_true == 0) & pred).sum()
+    return fn * fn_cost + fp * fp_cost
+
+thresholds = np.round(np.arange(0.01, 1.0, 0.01), 2)
+costs = [total_cost(ey_val, p_val, t) for t in thresholds]
+best_thr = thresholds[int(np.argmin(costs))]
+test_cost = total_cost(ey_te, p_te, best_thr)
+best_thr, test_cost, total_cost(ey_te, p_te, 0.5)
+```
+
+**How it works**
+
+- When errors have different prices, the right threshold minimises the total cost, not the error count. A false negative ten times as costly as a false positive pushes the threshold well below 0.5.
+- In theory the best threshold is `fp_cost / (fp_cost + fn_cost)`, about 0.09 here, if the probabilities are well calibrated. Searching on validation data works even when they aren't.
+- Comparing `test_cost` with the cost at 0.5 shows the business what the threshold choice is worth.
+
+</details>
+
+```python
+# Check your answer
+assert best_thr < 0.5, "Expensive misses should push the threshold below 0.5"
+assert test_cost < total_cost(ey_te, p_te, 0.5), "The tuned threshold should cost less than 0.5 on the test set"
+print("✓ Correct")
+```
+
+### 4. ROC AUC versus PR AUC
+
+Compute the test-set ROC AUC (`roc_auc`) and average precision (`pr_auc`) for `p_te`. Then do the same for random scores from `np.random.default_rng(0).random(len(ey_te))`, as `roc_random` and `pr_random`.
+
+<details>
+<summary>Solution</summary>
+
+```python
+from sklearn.metrics import average_precision_score, roc_auc_score
+
+random_scores = np.random.default_rng(0).random(len(ey_te))
+roc_auc, pr_auc = roc_auc_score(ey_te, p_te), average_precision_score(ey_te, p_te)
+roc_random, pr_random = roc_auc_score(ey_te, random_scores), average_precision_score(ey_te, random_scores)
+pd.DataFrame({"ROC AUC": [roc_auc, roc_random], "PR AUC": [pr_auc, pr_random]}, index=["model", "random"]).round(3)
+```
+
+**How it works**
+
+- A random model scores about 0.5 ROC AUC whatever the class balance, but its PR AUC is about the positive rate, 0.1 here.
+- That makes PR AUC the more honest summary on imbalanced data: it shows how far the model is above "random" in terms of the positives you care about.
+- Report ROC AUC when both classes matter equally, PR AUC (average precision) when positives are rare and are the point of the model.
+
+</details>
+
+```python
+# Check your answer
+assert abs(roc_random - 0.5) < 0.08 and abs(pr_random - ey_te.mean()) < 0.06, "Random scores: ROC near 0.5, PR AUC near the positive rate"
+assert roc_auc > 0.8 and pr_auc > 3 * ey_te.mean()
+print("✓ Correct")
+```
+
+### 5. Regression metrics
+
+For `y_true` and `y_pred` below, compute `mae`, `rmse` and `r2` with scikit-learn, and `mape` by hand. Then explain why MAPE misleads here.
+
+```text
+y_true = [3, 120, 95, 1, 210, 60]
+y_pred = [8, 110, 100, 6, 190, 65]
+```
+
+<details>
+<summary>Solution</summary>
+
+```python
+from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+
+y_true = np.array([3, 120, 95, 1, 210, 60])
+y_pred = np.array([8, 110, 100, 6, 190, 65])
+mae = mean_absolute_error(y_true, y_pred)
+rmse = root_mean_squared_error(y_true, y_pred)
+r2 = r2_score(y_true, y_pred)
+mape = np.mean(np.abs((y_true - y_pred) / y_true))
+round(mae, 2), round(rmse, 2), round(r2, 3), round(mape, 2)
+```
+
+**How it works**
+
+- MAE is the average miss in the target's own units: about 8.3. RMSE squares the errors first, so the single miss of 20 pulls it up to 10.
+- R² compares the model with always predicting the mean. 0.98 means it explains almost all of the variation.
+- MAPE comes out around 1.16 (116%) because the misses of 5 on true values of 3 and 1 count as 167% and 500%. When the target can be near zero, MAPE punishes small cases absurdly. Use MAE, or weighted MAPE (`sum |error| / sum |y|`).
+
+</details>
+
+```python
+# Check your answer
+assert np.isclose(mae, 50 / 6) and np.isclose(rmse, np.sqrt(np.mean((y_true - y_pred) ** 2)))
+assert r2 > 0.95 and mape > 1.0, "MAPE should be above 100% here, driven by the tiny true values"
+print("✓ Correct")
+```

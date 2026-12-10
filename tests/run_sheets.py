@@ -1,4 +1,4 @@
-"""Pocket ML: run every ```python block in the cheat sheets, top to bottom, one sheet per process.
+"""Pocket ML: run every ```python block in the cheat sheets and projects, top to bottom, one file per process.
 
 Blocks in a sheet share one namespace, so a sheet's "Setup" block feeds the rest.
 Put <!-- norun --> on the line right before a fence to skip a block that needs
@@ -8,8 +8,9 @@ Deprecation and future warnings raised by sheet code count as failures, so the
 sheets stay current with the libraries.
 
 Usage:
-    python tests/run_sheets.py                 # all sheets
-    python tests/run_sheets.py 02 07           # sheets whose file name starts with 02 or 07
+    python tests/run_sheets.py                 # all sheets and projects
+    python tests/run_sheets.py 02 07           # files whose name starts with 02 or 07
+    python tests/run_sheets.py p05             # one project
 """
 # ﹏𓊝﹏
 import os
@@ -22,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHEETS = ROOT / "cheatsheets"
+PROJECTS = ROOT / "projects"
 FENCE = re.compile(r"(<!--\s*norun\s*-->\s*\n)?```python\n(.*?)```", re.S)
 
 RUNNER = r'''
@@ -29,13 +31,17 @@ import sys, warnings, traceback, json, os
 os.environ.setdefault("MPLBACKEND", "Agg")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 os.environ.setdefault("KERAS_BACKEND", "tensorflow")
+os.environ.setdefault("MLFLOW_DISABLE_TELEMETRY", "true")   # no network calls from the MLflow examples
+os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.show = lambda *a, **k: plt.close("all")
 
+# Warnings raised in the sheet's own code, or by these libraries about how they're called, fail the block.
+OWN_OR_API = r"^(sheet|sklearn|lightgbm|xgboost|catboost|umap)(\.|$)"
 for cat in (DeprecationWarning, PendingDeprecationWarning, FutureWarning):
-    warnings.filterwarnings("error", category=cat, module="^sheet$")
+    warnings.filterwarnings("error", category=cat, module=OWN_OR_API)
 # Library default changes that need no action from the reader
 warnings.filterwarnings("ignore", message=".*default engine for reading.*")
 
@@ -67,7 +73,7 @@ def blocks_of(path):
 
 def main(prefixes):
     import json
-    files = sorted(SHEETS.glob("*.md"))
+    files = sorted(SHEETS.glob("*.md")) + sorted(PROJECTS.glob("*.md"))
     if prefixes:
         files = [f for f in files if f.name.startswith(tuple(prefixes))]
     failed = []
@@ -78,6 +84,7 @@ def main(prefixes):
             bj.write_text(json.dumps(blocks))
             rp = Path(tmp) / "runner.py"
             rp.write_text(RUNNER)
+            (Path(tmp) / "cheatsheets").symlink_to(SHEETS)   # projects may read the sheets
             t0 = time.time()
             p = subprocess.run([sys.executable, "-I", str(rp), str(bj)], cwd=tmp,
                                capture_output=True, text=True, timeout=1800)
@@ -89,7 +96,7 @@ def main(prefixes):
             out = (p.stdout + p.stderr).strip().splitlines()
             head = [l for l in out if l.startswith("FAIL block")]
             print("    " + "\n    ".join(head + out[-6:]))
-    print(f"\n{len(files) - len(failed)}/{len(files)} sheets passed")
+    print(f"\n{len(files) - len(failed)}/{len(files)} files passed")
     sys.exit(1 if failed else 0)
 
 
