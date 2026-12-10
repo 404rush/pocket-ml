@@ -35,8 +35,8 @@
   .mark svg { width: 92px; height: 92px; flex: none; }
   h1 { font-size: 88px; line-height: 1; font-weight: 600; letter-spacing: -0.035em; }
   .tag { margin-top: 26px; font-size: 31px; line-height: 1.3; color: var(--muted); letter-spacing: -0.01em; }
-  .facts { margin-top: 34px; display: flex; gap: 30px; font-size: 20px; color: var(--ink); }
-  .facts span { display: flex; align-items: center; gap: 10px; }
+  .facts { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px 30px; max-width: 560px; font-size: 20px; color: var(--ink); }
+  .facts span { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
   .facts i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
   .prompt { margin-top: 34px; display: inline-flex; gap: 14px; align-items: center; padding: 14px 20px; border-radius: 12px;
     background: var(--code); border: 1px solid var(--rule); font-family: "IBM Plex Mono", monospace; font-size: 22px; color: var(--muted); }
@@ -45,7 +45,7 @@
   body.readme .mark svg { width: 74px; height: 74px; }
   body.readme h1 { font-size: 72px; }
   body.readme .tag { margin-top: 18px; font-size: 27px; }
-  body.readme .facts { margin-top: 24px; font-size: 18px; }
+  body.readme .facts { margin-top: 24px; font-size: 18px; max-width: none; }
   body.readme .prompt { display: none; }
   body.readme .copy { left: 80px; }
 
@@ -82,9 +82,9 @@
     </div>
     <p class="tag">Python ML cheat sheets<br />that actually run.</p>
     <div class="facts">
-      <span style="--c: var(--blue)"><i></i>16 sheets</span>
-      <span style="--c: var(--orange)"><i></i>NumPy to PyTorch</span>
-      <span style="--c: var(--green)"><i></i>Every snippet tested</span>
+      <span style="--c: var(--blue)"><i></i>25 sheets</span>
+      <span style="--c: var(--orange)"><i></i>11 projects with solutions</span>
+      <span style="--c: var(--green)"><i></i>Zero to production</span>
     </div>
     <div class="prompt"><b>&gt;&gt;&gt;</b> search("early stopping")</div>
   </div>

@@ -30,6 +30,12 @@ x = np.linspace(0, 10, 50)
 y, y2 = np.sin(x), np.cos(x)
 ```
 
+**How it works**
+
+- `sns.set_theme` applies seaborn's cleaner style to every plot, and the `colorblind` palette stays readable for people with colour vision deficiency.
+- `plt.rcParams["figure.figsize"]` sets the default figure size in inches.
+- The sample DataFrame has categories (`group`, `gender`), numbers (`age`, `income`, `spend`) and a binary `target`, enough to demonstrate every chart type. `spend` depends on `income`, so scatter plots show a real relationship.
+
 ---
 
 ## Two Ways to Use Matplotlib
@@ -47,6 +53,13 @@ fig.tight_layout()
 fig.savefig("plot.png", dpi=150, bbox_inches="tight")
 plt.show()
 ```
+
+**How it works**
+
+- `plt.subplots()` returns a **figure** (the whole canvas) and an **axes** (one plot area). Calling methods on `ax` keeps it clear which plot you're drawing on.
+- Each `ax.plot` adds a line; `label` feeds the legend.
+- `ax.set(...)` sets the title, axis labels and limits in one call.
+- `fig.tight_layout()` stops labels from overlapping, and `savefig(..., dpi=150, bbox_inches="tight")` saves a sharp image without extra white space.
 
 ---
 
@@ -83,6 +96,13 @@ history = pd.DataFrame({
 sns.lineplot(data=history, x="epoch", y="loss", hue="split", marker="o")
 ```
 
+**How it works**
+
+- Line styles are set by keyword: `color`, `linewidth`, `linestyle="--"` for dashes, `marker="o"` for dots at each point.
+- `fill_between` shades a band, useful for showing uncertainty or a confidence interval.
+- `axhline` draws a horizontal reference line across the plot.
+- Seaborn's `lineplot` takes a **long** DataFrame (one row per point) and draws one line per `hue` value. Here it plots training and validation loss per epoch, the standard learning-curve picture.
+
 ---
 
 ## Scatter Plots
@@ -102,6 +122,14 @@ sns.lmplot(data=df, x="income", y="spend", hue="group")     # regression per gro
 fig, ax = plt.subplots()
 ax.hexbin(df["income"], df["spend"], gridsize=25, cmap="Blues")
 ```
+
+**How it works**
+
+- `c=df["age"]` colours each point by a third variable, and `cmap="viridis"` chooses the colour scale. `alpha=0.7` makes points slightly transparent so overlaps show.
+- `fig.colorbar(sc, ax=ax)` needs the object returned by `scatter` to know which colours to explain.
+- `sns.scatterplot` maps categories to colour (`hue`) and marker shape (`style`) automatically, with a legend.
+- `regplot` adds a fitted regression line with a confidence band; `lmplot` draws one per group in its own figure.
+- With thousands of points, `hexbin` counts points per hexagon so dense areas stay readable.
 
 ---
 
@@ -123,6 +151,14 @@ sns.countplot(data=df, x="group", order=counts.index)              # counts, sor
 sns.barplot(data=df, x="group", y="spend", hue="group", palette="Set2", legend=False)
 ```
 
+**How it works**
+
+- `value_counts` counts rows per group, and `ax.bar` draws them. `bar_label` writes the value on top of each bar.
+- `barh` draws horizontal bars, better when labels are long.
+- `sns.barplot` **aggregates** for you: each bar is the mean, and the error bar shows the spread (`errorbar="sd"` for standard deviation).
+- `countplot` counts rows per category, and `order` sorts the bars.
+- The last line shows the seaborn 0.13 rule: to colour bars with a palette, set `hue` to the same column as `x` and turn off the redundant legend.
+
 ---
 
 ## Distributions
@@ -138,6 +174,15 @@ sns.kdeplot(data=df, x="spend", hue="group", fill=True, alpha=0.3)
 sns.ecdfplot(data=df, x="spend", hue="group")             # no bins to choose
 sns.displot(data=df, x="spend", col="group", kind="hist", bins=20, height=3)   # one panel per group
 ```
+
+**How it works**
+
+- `ax.hist` splits values into `bins` and counts each; `density=True` scales the bars so the total area is 1.
+- `sns.histplot` with `kde=True` overlays a smooth density curve.
+- `stat="density", common_norm=False` lets you compare groups of different sizes fairly, and `element="step"` draws outlines so groups don't hide each other.
+- `log_scale=True` spreads out skewed data like income.
+- `kdeplot` draws only the smooth curve, and `ecdfplot` shows the share of values below each point, with no bins to choose.
+- `displot` with `col="group"` draws one panel per group.
 
 ---
 
@@ -155,6 +200,13 @@ sns.violinplot(data=df, x="group", y="spend", hue="gender", split=True)
 sns.swarmplot(data=df.sample(100, random_state=0), x="group", y="spend", size=3)   # small data only
 ```
 
+**How it works**
+
+- A **box plot** shows the median (middle line), the middle 50% of values (the box), the typical range (whiskers) and outliers (dots).
+- Drawing a box with `showfliers=False` and adding a `stripplot` on top shows every raw point as well, which reveals how much data is behind each box. `jitter` spreads points sideways so they don't overlap.
+- A **violin plot** shows the full shape of the distribution; `inner="quart"` marks the quartiles and `split=True` puts two groups back to back.
+- `swarmplot` places every point without overlap, but it's slow, so we use a sample.
+
 ---
 
 ## Heatmaps
@@ -171,6 +223,13 @@ table = df.pivot_table(index="group", columns="gender", values="spend", aggfunc=
 sns.heatmap(table, annot=True, fmt=".0f", cmap="Blues")
 ```
 
+**How it works**
+
+- `df.corr(numeric_only=True)` computes the correlation between every pair of numeric columns, skipping text.
+- `np.triu(...)` builds a mask for the upper triangle, which repeats the lower one, so hiding it halves the clutter.
+- `annot=True` writes the values in each cell, `fmt=".2f"` rounds them, and `center=0` with `vmin=-1, vmax=1` makes the colour scale symmetric so red and blue mean positive and negative.
+- Any `pivot_table` can be shown as a heatmap, here average spend by group and gender.
+
 ---
 
 ## Pair Plots & Joint Plots
@@ -181,6 +240,11 @@ sns.pairplot(df[["age", "income", "spend", "group"]], hue="group", diag_kind="kd
 
 sns.jointplot(data=df, x="income", y="spend", kind="reg")   # scatter + marginals
 ```
+
+**How it works**
+
+- `pairplot` draws a scatter plot for every pair of columns and a distribution on the diagonal, coloured by `hue`. `corner=True` skips the mirrored half. It's a quick first look at a small dataset.
+- `jointplot` shows one relationship in detail, with each variable's distribution along the edges; `kind="reg"` adds a regression line.
 
 ---
 
@@ -207,6 +271,14 @@ grid["main"].plot(x, y)
 sns.relplot(data=df, x="income", y="spend", col="group", hue="gender", height=3)
 sns.catplot(data=df, x="gender", y="spend", col="group", kind="box", height=3)
 ```
+
+**How it works**
+
+- `plt.subplots(2, 2)` creates a grid of four axes. `axes.flat` lets you loop over them in order, and `zip` pairs each axes with a column to plot.
+- Passing `ax=ax` tells seaborn which panel to draw on.
+- `axis("off")` hides the unused fourth panel, and `suptitle` adds a title above the whole figure.
+- `subplot_mosaic` builds uneven layouts from a picture of names: `"main"` spans two columns and two rows.
+- Figure-level functions like `relplot` and `catplot` create their own grid of panels with `col=` and `row=`. The table shows which axes-level function each one wraps.
 
 | Axes-level (pass `ax=`) | Figure-level (makes its own figure, has `col=`, `row=`) |
 |-------------------------|----------------------------------------------------------|
@@ -242,6 +314,15 @@ ax.yaxis.set_major_formatter(mtick.PercentFormatter(1.0))         # 0.5 -> 50%
 ax.tick_params(axis="x", labelrotation=45)
 ```
 
+**How it works**
+
+- `annotate` places text and an arrow pointing at a specific data point.
+- `transform=ax.transAxes` positions text by fraction of the plot area (0 to 1) instead of data values, so it stays in the corner whatever the data.
+- `axvspan` shades a vertical region, such as a test period.
+- `set_yscale("log")` shows values that grow by multiples (like exponential growth) as straight lines.
+- `twinx()` adds a second y-axis on the right for a variable with different units. Use it sparingly, because two scales can mislead.
+- `PercentFormatter(1.0)` labels 0.5 as 50%, and `labelrotation=45` tilts long tick labels.
+
 ---
 
 ## ML Diagnostic Plots
@@ -274,6 +355,16 @@ imp = pd.Series(model.feature_importances_, index=[f"f{i}" for i in range(6)])
 imp.sort_values().plot(kind="barh", title="Feature importance")
 ```
 
+**How it works**
+
+- scikit-learn's `Display` classes draw standard model plots in one line, straight from a fitted model (`from_estimator`) or from predictions.
+- `ConfusionMatrixDisplay`, `RocCurveDisplay` and `PrecisionRecallDisplay` show how well a classifier separates the classes.
+- `LearningCurveDisplay` plots scores as the training set grows: if validation keeps rising, more data would help.
+- `ValidationCurveDisplay` plots scores across values of one setting (`max_depth`), showing where the model starts to overfit.
+- `PartialDependenceDisplay` shows how predictions change as one feature changes, averaged over the data.
+- `DecisionBoundaryDisplay` colours the regions a 2-feature model assigns to each class, and the scatter on top shows real points.
+- The last lines plot tree feature importances as a sorted horizontal bar chart.
+
 ---
 
 ## Styles, Palettes & Saving
@@ -300,6 +391,14 @@ fig.savefig("figure.png", dpi=300, transparent=True)
 plt.close(fig)                           # free memory inside loops
 ```
 
+**How it works**
+
+- `set_theme(style=...)` changes the background and grid, and `set_context` scales all text for a paper, notebook, talk or poster.
+- `despine` removes the top and right borders for a cleaner look.
+- Palettes come in three kinds: **qualitative** for categories (`colorblind`), **sequential** for ordered values (`viridis`) and **diverging** for values around a midpoint (`vlag`).
+- `plt.style.context` applies a style only inside the `with` block.
+- SVG and PDF are vector formats that stay sharp at any size, ideal for reports; PNG at `dpi=300` suits slides. `plt.close(fig)` frees memory when you make many figures in a loop.
+
 ---
 
 ## Quick EDA Function
@@ -319,6 +418,13 @@ def quick_eda(df):
 quick_eda(df[["age", "income"]])
 ```
 
+**How it works**
+
+- `quick_eda` makes a two-column grid with one row per numeric column: a histogram (shape of the data) and a box plot (outliers).
+- `select_dtypes("number")` picks numeric columns automatically.
+- `squeeze=False` keeps `axes` two-dimensional even when there's only one row, so `axes[i, 0]` always works.
+- Wrapping repeated plotting code in a function saves time on every new dataset.
+
 ---
 
 ## Common Mistakes
@@ -329,3 +435,195 @@ quick_eda(df[["age", "income"]])
 - `plt.subplots(n, 2)` returns a 1D array when `n == 1`. Pass `squeeze=False` to always get 2D.
 - Rainbow colormaps (`jet`) distort data. Use `viridis` for sequential data and a diverging map centred at 0 for correlations.
 - Opening figures in a loop without `plt.close()` leaks memory.
+
+---
+
+## Exercises
+
+Try each one yourself before opening the solution. When you have an answer, run the check block under the exercise. The checks inspect the figure objects (titles, labels, bars, legend), so they print ✓ when your chart has the required parts. Run this block first. It creates the data the exercises use.
+
+```python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+ex_rng = np.random.default_rng(3)
+monthly_rev = pd.Series([120, 135, 128, 160, 172, 190, 185, 210, 205, 230, 260, 300],
+                        index=pd.period_range("2024-01", periods=12, freq="M").astype(str), name="revenue")
+by_region = pd.Series({"North": 340, "South": 515, "East": 210, "West": 460})
+ex_pts = pd.DataFrame({"x1": ex_rng.normal(0, 1, 200), "x2": ex_rng.normal(0, 1, 200)})
+ex_pts["label"] = np.where(ex_pts["x1"] + ex_pts["x2"] + ex_rng.normal(0, 0.5, 200) > 0, "churned", "stayed")
+ex_cm = np.array([[50, 10], [5, 35]])
+```
+
+**How it works**
+
+- `monthly_rev` is a year of revenue with month labels like `"2024-01"`, for the line chart.
+- `by_region` is a small category total for the bar chart, `ex_pts` is two features plus a class label for the scatter plot, and `ex_cm` is a 2 × 2 confusion matrix.
+
+### 1. A labelled line chart
+
+Plot `monthly_rev` as a line with markers. Give it a title, an x-axis label and a y-axis label, and rotate the month labels so they don't overlap. Keep the figure and axes as `fig1, ax1`.
+
+<details>
+<summary>Solution</summary>
+
+```python
+fig1, ax1 = plt.subplots(figsize=(9, 4))
+ax1.plot(monthly_rev.index, monthly_rev.values, marker="o")
+ax1.set(title="Monthly revenue, 2024", xlabel="Month", ylabel="Revenue (thousands)")
+ax1.tick_params(axis="x", labelrotation=45)
+fig1.tight_layout()
+plt.show()
+```
+
+**How it works**
+
+- `plt.subplots` returns the figure (the whole image) and the axes (the plot area). Calling methods on `ax1` keeps every setting attached to this chart.
+- `ax.set(...)` sets several properties at once. A chart without a title and units makes the reader guess.
+- `tight_layout()` shrinks the plot area so rotated labels aren't cut off.
+
+</details>
+
+```python
+# Check your answer
+assert len(ax1.get_lines()) == 1, "Draw one line"
+assert ax1.get_title() and ax1.get_xlabel() and ax1.get_ylabel(), "Add a title and both axis labels"
+assert ax1.get_lines()[0].get_marker() not in (None, "None", ""), "Add markers to the line"
+print("✓ Correct")
+```
+
+### 2. Sorted bars with value labels
+
+Draw a horizontal bar chart of `by_region`, sorted so the largest bar is at the top, with each bar's value written at its end. Keep `fig2, ax2`.
+
+<details>
+<summary>Solution</summary>
+
+```python
+ordered = by_region.sort_values()                    # smallest first, so the largest ends up on top
+fig2, ax2 = plt.subplots(figsize=(6, 3.5))
+bars = ax2.barh(ordered.index, ordered.values, color="tab:blue")
+ax2.bar_label(bars, padding=3)
+ax2.set(title="Sales by region", xlabel="Sales")
+ax2.spines[["top", "right"]].set_visible(False)
+plt.show()
+```
+
+**How it works**
+
+- `barh` draws bars from the bottom up, so sorting ascending puts the biggest value at the top, where people start reading.
+- `bar_label` writes each bar's value next to it. With the exact numbers on the bars, the reader doesn't have to estimate from the axis.
+- Horizontal bars leave room for long category names, which vertical bars would have to squash or rotate.
+
+</details>
+
+```python
+# Check your answer
+widths = [p.get_width() for p in ax2.patches]
+assert len(widths) == 4, "One bar per region"
+assert widths == sorted(widths), "Sort so the largest bar is at the top"
+assert len([t for t in ax2.texts if t.get_text()]) == 4, "Each bar needs a value label"
+print("✓ Correct")
+```
+
+### 3. Scatter plot coloured by class
+
+Plot `x2` against `x1` from `ex_pts`, one colour per `label`, with a legend. Keep `fig3, ax3`.
+
+<details>
+<summary>Solution</summary>
+
+```python
+fig3, ax3 = plt.subplots(figsize=(5.5, 5))
+sns.scatterplot(data=ex_pts, x="x1", y="x2", hue="label", alpha=0.7, ax=ax3)
+ax3.set(title="Customers by two features")
+plt.show()
+```
+
+**How it works**
+
+- `hue="label"` gives each class its own colour and builds the legend for you.
+- `alpha=0.7` makes points slightly see-through so overlapping areas look darker instead of hiding each other.
+- Passing `ax=ax3` tells seaborn to draw on your axes, so you can combine it with other plots in one figure.
+
+</details>
+
+```python
+# Check your answer
+leg = ax3.get_legend()
+assert leg is not None, "Add a legend"
+assert sorted(t.get_text() for t in leg.get_texts() if t.get_text() in {"churned", "stayed"}) == ["churned", "stayed"], \
+    "The legend should show both classes"
+print("✓ Correct")
+```
+
+### 4. Four histograms in one figure
+
+Make a 2 × 2 grid of histograms: `x1`, `x2`, `x1 + x2` and `x1 * x2` from `ex_pts`, each with its own title. Keep the figure as `fig4`.
+
+<details>
+<summary>Solution</summary>
+
+```python
+columns = {
+    "x1": ex_pts["x1"],
+    "x2": ex_pts["x2"],
+    "x1 + x2": ex_pts["x1"] + ex_pts["x2"],
+    "x1 * x2": ex_pts["x1"] * ex_pts["x2"],
+}
+fig4, axes = plt.subplots(2, 2, figsize=(9, 6), sharey=True)
+for ax, (name, values) in zip(axes.ravel(), columns.items()):
+    ax.hist(values, bins=25, edgecolor="white")
+    ax.set_title(name)
+fig4.tight_layout()
+plt.show()
+```
+
+**How it works**
+
+- `plt.subplots(2, 2)` returns a 2 × 2 array of axes. `.ravel()` flattens it so one loop can fill every panel.
+- `sharey=True` gives all panels the same y-axis, which makes the heights comparable across panels.
+- A grid like this is the quickest way to look at many columns during EDA.
+
+</details>
+
+```python
+# Check your answer
+assert len(fig4.axes) == 4, "Make a 2 × 2 grid"
+assert all(ax.patches for ax in fig4.axes), "Each panel needs a histogram"
+assert len({ax.get_title() for ax in fig4.axes}) == 4, "Give each panel its own title"
+print("✓ Correct")
+```
+
+### 5. An annotated confusion matrix
+
+Draw `ex_cm` as a heatmap with the count written in each cell, the predicted class on the x-axis and the true class on the y-axis, both labelled `"stayed"` and `"churned"`. Keep `fig5, ax5`.
+
+<details>
+<summary>Solution</summary>
+
+```python
+fig5, ax5 = plt.subplots(figsize=(4.5, 4))
+sns.heatmap(ex_cm, annot=True, fmt="d", cmap="Blues", cbar=False,
+            xticklabels=["stayed", "churned"], yticklabels=["stayed", "churned"], ax=ax5)
+ax5.set(xlabel="Predicted", ylabel="True", title="Confusion matrix")
+plt.show()
+```
+
+**How it works**
+
+- `annot=True` writes the number in each cell, and `fmt="d"` formats it as a whole number instead of `5e+01`.
+- Rows are the true class and columns the prediction, the same layout as scikit-learn's `confusion_matrix`. Labelling both axes stops the classic mix-up between false positives and false negatives.
+- `cbar=False` drops the colour bar, since the numbers are already in the cells.
+
+</details>
+
+```python
+# Check your answer
+cell_text = sorted(t.get_text() for t in ax5.texts)
+assert cell_text == sorted(["50", "10", "5", "35"]), f"Write each count in its cell, got {cell_text}"
+assert ax5.get_xlabel() and ax5.get_ylabel(), "Label both axes"
+print("✓ Correct")
+```
