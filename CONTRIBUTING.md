@@ -6,7 +6,7 @@ Fixes and new material are welcome, from a one-character typo to a whole new she
 
 1. Fork the repo and create a branch: `git checkout -b fix/pandas-merge-example`
 2. Make your change.
-3. Run the sheet you touched: `python tests/run_sheets.py 02`
+3. Run the sheet or project you touched: `python tests/run_sheets.py 02` (or `p05`)
 4. Open a pull request saying what changed and why. The template will ask for the rest.
 
 ## Set Up Locally
@@ -40,12 +40,13 @@ Not sure whether something fits? Open an issue first and ask.
 
 ## Sheets We'd Love
 
-- MLflow and experiment tracking
-- Docker and FastAPI for serving models
-- Polars and DuckDB
 - Recommender systems
-- Computer vision with torchvision
-- LLM APIs and retrieval-augmented generation
+- Reinforcement learning basics
+- Graph data with NetworkX and PyTorch Geometric
+- Survival analysis
+- Dashboards with Streamlit
+
+Project ideas are welcome too: a recommender, a fraud model on real data, or fine-tuning a small language model.
 
 ## Rules for Code
 
@@ -54,6 +55,7 @@ Not sure whether something fits? Open an issue first and ask.
 - If a block can't run in CI (model download, GPU, a real database), put `<!-- norun -->` on the line right before its opening fence. The website then shows a note on it.
 - Keep it to one idea per block, short enough to copy and paste. Use descriptive names, not `a`, `b`, `c`.
 - Comment the *why* or the output, not what the code obviously does.
+- Follow every block with a **How it works** list that explains what the code does and why, in plain words for someone seeing it for the first time. The website turns it into a panel attached to the block.
 - Seed randomness (`np.random.default_rng(42)`, `random_state=42`) so the outputs in comments stay true.
 - If you write an output in a comment (`# [1 2 3]`), check that it's what the code prints.
 
@@ -81,6 +83,11 @@ import ...
 # code
 ```
 
+**How it works**
+
+- What the block does, line by line where it helps.
+- Why you'd write it this way, and what to watch for.
+
 | Option | Use when |
 |--------|----------|
 | ... | ... |
@@ -90,14 +97,49 @@ import ...
 ## Common Mistakes
 
 - The mistake, and what to do instead.
+
+---
+
+## Exercises
+
+One line on how the exercises work, then a block that creates their data (with its own How it works).
+
+### 1. Exercise title
+
+What to do, and the variable name to store the answer in.
+
+<details>
+<summary>Solution</summary>
+
+```python
+# the solution
+```
+
+**How it works**
+
+- Why the solution works, and what to watch for.
+
+</details>
+
+```python
+# Check your answer
+assert ..., "a hint about what's wrong"
+print("✓ Correct")
+```
 ````
+
+Every sheet ends with at least five exercises. Solutions and checks run in the tests, so they must pass in order after the rest of the sheet. A check block starts with `# Check your answer` and needs no walkthrough; `tests/check_site.py` enforces both rules.
+
+## Adding a Project
+
+Projects live in `projects/pNN_topic.md`. A guided project uses `## Step N:` sections with full code and walkthroughs. A challenge uses `## Milestone N:` sections where the task comes first and the solution sits in a `<details>` block, followed by a check. Both start with a short brief ("What You'll Build" or "The Brief"), generate or load their own data, and end with "Make It Yours" (or "Stretch Goals") and "Put It in Your Portfolio". List the project in `GROUPS` with `kind: "project"` or `kind: "challenge"`, in `app.py` and in the README stage table.
 
 ## Adding a New Sheet
 
 1. Add `cheatsheets/NN_topic.md` with the next free number. Numbers are permanent IDs, so never renumber existing files.
-2. Add it to `GROUPS` in `index.html` (id, label, file, one-line description), in the group where it belongs.
+2. Add it to `GROUPS` in `index.html` (id, label, file, one-line description), in the learning-path stage where it belongs.
 3. Add it to `CHEATSHEETS` in `app.py`.
-4. Add a row to the matching table in `README.md`.
+4. Add a row to the matching stage table in `README.md`.
 5. Add any new libraries to `requirements.txt` (or `requirements-dl.txt`).
 6. Run `python tests/run_sheets.py NN`.
 
@@ -120,8 +162,10 @@ python scripts/render_brand.py
 ## Pull Request Checklist
 
 - [ ] `python tests/run_sheets.py <sheet numbers>` passes for every sheet you changed
+- [ ] Every new code block has a **How it works** list after it
 - [ ] New libraries are added to the right requirements file
-- [ ] New sheets are listed in `index.html`, `app.py` and `README.md`
+- [ ] New sheets and projects are listed in `index.html`, `app.py` and `README.md`
+- [ ] `python tests/check_site.py` passes
 - [ ] Website changes are checked in light, dark and mobile views
 - [ ] The CHANGELOG has a line under "Unreleased"
 

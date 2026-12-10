@@ -9,8 +9,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pocket ML: Python ML cheat sheets</title>
-  <meta name="claude:search" content="Pocket ML, a searchable reference site of sixteen Python ML cheat sheets, from NumPy, pandas and scikit-learn to time series, NLP, Keras and PyTorch. Readers browse sheets by group, search every section, and copy tested code snippets. Clean documentation layout with a sidebar, an on-this-page outline and light and dark themes, like a developer docs site." />
-  <meta name="description" content="Sixteen Python ML cheat sheets, from NumPy and pandas to PyTorch. Every code block runs as written, and a weekly test re-runs all of them on the newest library versions. Each sheet ends with the mistakes people tend to make." />
+  <meta name="claude:search" content="Pocket ML, a learning path and searchable reference of 25 Python ML cheat sheets and 11 hands-on projects, from Python basics, NumPy and pandas through scikit-learn, deep learning and LLMs to deploying models and interview prep. Readers follow eight stages with time estimates and readiness checklists, tick off finished sheets, search every section, copy tested code with a step-by-step explanation under each block, and practise with exercises and projects that have tested solutions. Clean documentation layout with a sidebar, an on-this-page outline and light and dark themes, like a developer docs site." />
+  <meta name="description" content="25 Python ML cheat sheets and 11 hands-on projects that take you from your first line of Python to a deployed model. Every code block is explained, every sheet ends with exercises, and the code is re-tested weekly on the newest library versions." />
   <meta name="author" content="rush" />
   <meta name="theme-color" content="#1f77b4" />
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Pocket ML" />
   <meta property="og:title" content="Pocket ML: Python ML cheat sheets that actually run" />
-  <meta property="og:description" content="Sixteen Python ML cheat sheets, from NumPy and pandas to PyTorch. Every code block runs as written, and a weekly test re-runs all of them on the newest library versions. Each sheet ends with the mistakes people tend to make." />
+  <meta property="og:description" content="25 Python ML cheat sheets and 11 hands-on projects that take you from your first line of Python to a deployed model. Every code block is explained, every sheet ends with exercises, and the code is re-tested weekly on the newest library versions." />
   <meta property="og:url" content="https://pocket-ml.vercel.app/" />
   <meta property="og:image" content="https://pocket-ml.vercel.app/assets/brand/social-preview.png" />
   <meta property="og:image:width" content="1280" />
@@ -45,6 +45,8 @@
       --tab-purple: #9467bd;
       --tab-cyan: #17becf;
       --tab-red: #d62728;
+      --tab-brown: #8c564b;
+      --tab-pink: #e377c2;
 
       --bg: #fbfcfd;
       --surface: #f2f5f8;
@@ -215,17 +217,76 @@
     }
     .hero-hints button:hover { border-color: var(--tab-blue); color: var(--link); }
 
-    .shelf { max-width: 1040px; padding-top: 8px; }
-    .shelf-group { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--rule); }
-    .shelf-group h2 { display: flex; gap: 10px; align-items: baseline; margin: 0; font-size: 17px; font-weight: 600; }
-    .shelf-group h2 .swatch { transform: translateY(1px); }
-    .shelf-group h2 + p { margin: 4px 0 0 18px; font-size: 14px; color: var(--muted); }
-    .shelf-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 24px; }
-    .shelf-list a { display: block; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
-    .shelf-list a:hover { background: var(--surface); }
-    .shelf-list strong { display: block; font-weight: 500; }
-    .shelf-list .desc { display: block; font-size: 14px; color: var(--muted); line-height: 1.45; }
-    .home-note { max-width: 1040px; border-top: 1px solid var(--rule); padding-top: 20px; color: var(--muted); font-size: 14px; }
+    /* Learning path */
+    .stage-num {
+      display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 50%;
+      background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--ink); font-size: 12px; font-weight: 600;
+    }
+    .nav-home {
+      display: flex; justify-content: space-between; align-items: center; margin: 0 0 20px; padding: 7px 10px;
+      border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 14.5px;
+    }
+    .nav-home:hover { background: var(--surface); }
+    .nav-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .nav-group a.is-done { color: var(--muted); }
+    .tick { margin-left: 6px; color: var(--syn-string); font-size: 12px; }
+
+    .progress-card {
+      max-width: 860px; margin: 0 0 44px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px 24px; align-items: center; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface);
+    }
+    .progress-text strong { display: block; font-weight: 600; }
+    .progress-text span { display: block; font-size: 14px; color: var(--muted); }
+    .bar { grid-column: 1 / -1; height: 8px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--muted) 20%, transparent); }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: var(--tab-green); transition: width 0.3s ease; }
+    .cta {
+      justify-self: end; padding: 9px 16px; border-radius: 8px; background: var(--tab-blue); color: #fff;
+      font-weight: 500; text-decoration: none; white-space: nowrap;
+    }
+    .cta:hover { filter: brightness(1.08); }
+    .cta.done-all { background: var(--tab-green); }
+
+    .path-title { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 20px; }
+    .path { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+    .stage { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; }
+    .stage-rail { position: relative; display: flex; justify-content: center; }
+    .stage-rail::after { content: ""; position: absolute; top: 40px; bottom: 0; width: 2px; background: var(--rule); }
+    .stage:last-child .stage-rail::after { display: none; }
+    .stage-dot {
+      position: relative; z-index: 1; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+      border: 2px solid var(--c); background: var(--bg); color: var(--ink); font-weight: 600;
+    }
+    .stage.complete .stage-dot { background: color-mix(in srgb, var(--c) 22%, var(--bg)); }
+    .stage-body { min-width: 0; padding-bottom: 32px; }
+    .stage-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 5px; }
+    .stage-head h3 { margin: 0; font-size: 19px; font-weight: 600; }
+    .stage-count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .stage-goal { margin: 2px 0 12px; color: var(--muted); font-size: 15px; }
+    .stage-sheets { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+    .stage-sheets li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--rule); }
+    .stage-sheets li:first-child { border-top: 0; }
+    .stage-sheets li:hover { background: var(--surface); }
+    .stage-sheets input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; cursor: pointer; accent-color: var(--tab-green); }
+    .stage-sheets a { min-width: 0; color: var(--ink); text-decoration: none; }
+    .stage-sheets a:hover strong { color: var(--link); }
+    .stage-sheets strong { font-weight: 500; }
+    .stage-sheets .desc { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+    .done-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule);
+    }
+    .done-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface);
+      font-weight: 500; cursor: pointer;
+    }
+    .done-btn:hover { border-color: var(--tab-green); }
+    .done-btn[aria-pressed="true"] {
+      color: var(--syn-string); border-color: color-mix(in srgb, var(--tab-green) 55%, var(--rule));
+      background: color-mix(in srgb, var(--tab-green) 12%, transparent);
+    }
+    .done-hint { font-size: 13.5px; color: var(--muted); }
+    .done-row + .pager { margin-top: 20px; }
 
     /* ── Article ── */
     article { min-width: 0; max-width: var(--measure); }
@@ -274,7 +335,50 @@
     .copy.done { color: var(--syn-string); }
     .code pre { margin: 0; padding: 8px 16px 14px; overflow-x: auto; }
     .code code { font-family: var(--mono); font-size: 13.5px; line-height: 1.55; tab-size: 4; }
+    /* Projects, solutions and checks */
+    .kind {
+      display: inline-block; margin-left: 7px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 600;
+      line-height: 17px; vertical-align: 1px; white-space: nowrap;
+    }
+    .kind-project { color: var(--tab-blue); background: color-mix(in srgb, var(--tab-blue) 13%, transparent); }
+    .kind-challenge { color: var(--tab-purple); background: color-mix(in srgb, var(--tab-purple) 14%, transparent); }
+    [data-theme="dark"] .kind-project, [data-theme="dark"] .kind-challenge { filter: brightness(1.45); }
+    @media (prefers-color-scheme: dark) { [data-theme="auto"] .kind-project, [data-theme="auto"] .kind-challenge { filter: brightness(1.45); } }
+    .crumb .kind { margin-left: 8px; }
+    .stage-sheets li.is-project, .stage-sheets li.is-challenge { background: color-mix(in srgb, var(--c) 6%, transparent); }
+    .stage-time { color: var(--muted); white-space: nowrap; }
+    .stage-more { margin-top: 10px; font-size: 14.5px; }
+    .stage-more summary { cursor: pointer; color: var(--link); padding: 4px 0; width: fit-content; }
+    .stage-more-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; padding: 8px 0 4px; }
+    .stage-more h4 { margin: 4px 0 6px; font-size: 13.5px; font-weight: 600; }
+    .stage-more ul { margin: 0; padding-left: 1.15em; }
+    .stage-more li { margin: 0 0 5px; line-height: 1.45; color: var(--ink); }
+    .stage-more .ready li::marker { content: "☐  "; color: var(--muted); }
+
+    article details.reveal {
+      margin: 0 0 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface);
+    }
+    article details.reveal > summary {
+      cursor: pointer; padding: 9px 14px; font-weight: 500; font-size: 15px; color: var(--link); list-style-position: inside;
+    }
+    article details.reveal[open] > summary { border-bottom: 1px solid var(--rule); }
+    article details.reveal > :not(summary) { margin-left: 14px; margin-right: 14px; }
+    article details.reveal > :last-child { margin-bottom: 14px; }
+    article details.reveal .code { margin-top: 14px; }
+    .code.check { border-color: color-mix(in srgb, var(--tab-green) 45%, var(--rule)); }
+    .code-bar .lang[data-lang="check"]::before { background: var(--tab-green); border-radius: 2px; }
     .norun-note { font-size: 13px; color: var(--muted); margin: 10px 0 -8px; }
+    .code.has-walk { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .walk {
+      margin: 0 0 28px; padding: 12px 18px 6px; background: var(--bg);
+      border: 1px solid var(--rule); border-top-style: dashed; border-radius: 0 0 10px 10px;
+    }
+    .code:not(.has-walk) + .walk, .walk:first-child { border-top-style: solid; border-radius: 10px; }
+    .walk-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .walk-title::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--tab-green); }
+    .walk ul, .walk ol { margin: 0; padding-left: 1.2em; }
+    .walk li { margin: 0 0 7px; font-size: 15px; line-height: 1.55; max-width: none; }
+    .walk li::marker { color: var(--muted); }
 
     .hljs-keyword, .hljs-literal, .hljs-meta .hljs-keyword { color: var(--syn-keyword); }
     .hljs-string, .hljs-regexp, .hljs-subst { color: var(--syn-string); }
@@ -363,7 +467,9 @@
       body.nav-open .scrim { display: block; }
       .page, .page.home { padding: 24px 18px 56px; }
       .hero { padding: 36px 0 28px; }
-      .shelf-group { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .stage { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+      .progress-card { grid-template-columns: minmax(0, 1fr); }
+      .stage-more-body { grid-template-columns: minmax(0, 1fr); }
       .search-trigger { flex: 1; margin-left: 4px; }
       .search-trigger kbd { display: none; }
       .brand-text { display: none; }
@@ -379,7 +485,7 @@
     }
 
     @media print {
-      .topbar, .sidebar, .outline, .pager, .site-foot, .copy, .anchor, .scrim { display: none !important; }
+      .topbar, .sidebar, .outline, .pager, .site-foot, .copy, .anchor, .scrim, .done-row { display: none !important; }
       .shell, .page { display: block; padding: 0; }
       body { font-size: 11pt; background: #fff; color: #000; }
       article { max-width: none; }
@@ -446,54 +552,209 @@
 <script>
 /* ﹏𓊝﹏  Pocket ML, made by Arush Giri (rush). */
 
-// Groups and order of the sheets. File numbers are stable IDs, not reading order.
+// The learning path: stages in reading order. File numbers are stable IDs, not reading order.
+// kind: "project" is a guided project, "challenge" is a project you build first and check against the solution.
 const GROUPS = [
-  { name: "Start here", color: "var(--tab-cyan)", blurb: "The whole process in one page.", sheets: [
-    { id: "workflow", label: "ML Project Workflow", file: "cheatsheets/16_ml_workflow.md", isNew: true,
-      desc: "From framing a problem to a saved model, with a leakage checklist." },
+  { n: 1, name: "Python basics", color: "var(--tab-cyan)", time: "3 to 5 weeks",
+    goal: "Write and run Python, organise a project, and save your work with Git.",
+    ready: [
+      "Write a script with functions, loops and dictionaries without looking up the syntax",
+      "Read an error message, find the line that caused it and fix it",
+      "Create a virtual environment, install packages and run a script from the terminal",
+      "Commit your work with Git and push it to GitHub",
+    ],
+    deeper: [
+      { label: "Python for Everybody", url: "https://www.py4e.com/" },
+      { label: "The official Python tutorial", url: "https://docs.python.org/3/tutorial/" },
+      { label: "The Missing Semester (MIT)", url: "https://missing.csail.mit.edu/" },
+    ],
+    sheets: [
+    { id: "python", label: "Python Fundamentals", file: "cheatsheets/17_python_fundamentals.md",
+      desc: "Types, lists, dicts, loops, functions, errors, files and classes." },
+    { id: "tools", label: "Command Line, Git & Jupyter", file: "cheatsheets/18_command_line_git_jupyter.md",
+      desc: "Terminal, virtual environments, Git and GitHub, notebooks and scripts." },
+    { id: "expenses", label: "Expense Tracker", file: "projects/p01_expense_tracker.md", kind: "project",
+      desc: "Build a command-line app that saves, totals and reports your spending." },
   ]},
-  { name: "Foundations", color: "var(--tab-blue)", blurb: "Arrays, tables, plots and the maths behind them.", sheets: [
+  { n: 2, name: "Working with data", color: "var(--tab-blue)", time: "4 to 6 weeks",
+    goal: "Load, clean, reshape, query and chart real datasets.",
+    ready: [
+      "Load a CSV, find missing and wrong values, and fix them",
+      "Answer a business question with groupby, merge and a pivot table",
+      "Write the same query in SQL and in pandas",
+      "Pick the right chart for a question and label it so someone else can read it",
+    ],
+    deeper: [
+      { label: "Kaggle Learn: Pandas and Data Visualization", url: "https://www.kaggle.com/learn" },
+      { label: "Python Data Science Handbook", url: "https://jakevdp.github.io/PythonDataScienceHandbook/" },
+      { label: "SQLBolt", url: "https://sqlbolt.com/" },
+    ],
+    sheets: [
     { id: "numpy", label: "NumPy", file: "cheatsheets/01_numpy.md",
       desc: "Arrays, broadcasting, axes, linear algebra, random numbers." },
     { id: "pandas", label: "Pandas", file: "cheatsheets/02_pandas.md",
       desc: "Selecting, groupby, merges, reshaping, dates, pandas 3 changes." },
     { id: "plots", label: "Matplotlib & Seaborn", file: "cheatsheets/04_matplotlib_seaborn.md",
       desc: "Which chart when, subplots, and model diagnostic plots." },
-    { id: "statistics", label: "Statistics for ML", file: "cheatsheets/09_statistics_for_ml.md",
-      desc: "Distributions, tests, intervals, A/B tests, regression inference." },
-  ]},
-  { name: "Data", color: "var(--tab-orange)", blurb: "Getting data in and making it usable.", sheets: [
     { id: "sql", label: "SQL for Data Science", file: "cheatsheets/11_sql_data_science.md",
       desc: "Joins, CTEs, window functions, analytics queries, pandas equivalents." },
     { id: "regex", label: "Regex for Data Cleaning", file: "cheatsheets/10_regex_data_cleaning.md",
       desc: "Patterns, groups, lookarounds and pandas .str recipes." },
+    { id: "sales", label: "Sales Data Analysis", file: "projects/p02_sales_analysis.md", kind: "project",
+      desc: "Clean a messy orders file, answer business questions in pandas and SQL, chart the results." },
+  ]},
+  { n: 3, name: "Maths & statistics", color: "var(--tab-purple)", time: "3 to 5 weeks",
+    goal: "Understand the vectors, gradients and probability behind every model, and test ideas with data.",
+    ready: [
+      "Explain a dot product, a matrix multiply and a gradient in plain words",
+      "Write gradient descent for a straight line from scratch",
+      "Choose the right test for a question and explain what its p-value means",
+      "Report a result with a confidence interval, not a single number",
+    ],
+    deeper: [
+      { label: "3Blue1Brown: Essence of Linear Algebra", url: "https://www.3blue1brown.com/topics/linear-algebra" },
+      { label: "Mathematics for Machine Learning (free book)", url: "https://mml-book.com/" },
+      { label: "Seeing Theory: visual probability", url: "https://seeing-theory.brown.edu/" },
+    ],
+    sheets: [
+    { id: "math", label: "Math for ML", file: "cheatsheets/19_math_for_ml.md",
+      desc: "Vectors, matrices, gradients, gradient descent and probability in NumPy." },
+    { id: "statistics", label: "Statistics for ML", file: "cheatsheets/09_statistics_for_ml.md",
+      desc: "Distributions, tests, intervals, A/B tests, regression inference." },
+    { id: "abtest", label: "A/B Test Analysis", file: "projects/p03_ab_test.md", kind: "project",
+      desc: "Decide whether a new checkout page works, with power, tests and intervals." },
+  ]},
+  { n: 4, name: "Preparing data", color: "var(--tab-orange)", time: "2 to 4 weeks",
+    goal: "Turn messy data into clean features without leaking the answer, at any scale.",
+    ready: [
+      "Build a preprocessing pipeline that is fitted on training data only",
+      "Explain data leakage and spot it in someone else's code",
+      "Create date, group and text features and check that they help",
+      "Run the same aggregation in pandas, Polars and SQL on a file too big for Excel",
+    ],
+    deeper: [
+      { label: "Kaggle Learn: Feature Engineering", url: "https://www.kaggle.com/learn" },
+      { label: "scikit-learn guide: preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html" },
+      { label: "Polars user guide", url: "https://docs.pola.rs/" },
+    ],
+    sheets: [
     { id: "preprocessing", label: "Data Preprocessing", file: "cheatsheets/05_data_preprocessing.md",
       desc: "Imputation, outliers, scaling, encoding, imbalance, without leakage." },
     { id: "features", label: "Feature Engineering", file: "cheatsheets/06_feature_engineering.md",
       desc: "Ratios, aggregates, dates, lags, text, PCA and feature selection." },
+    { id: "bigdata", label: "Big Data: Polars, DuckDB & Spark", file: "cheatsheets/23_big_data.md",
+      desc: "Faster DataFrames, SQL on files, and Spark for clusters." },
+    { id: "messy", label: "Clean a Messy Customer File", file: "projects/p04_messy_data.md", kind: "challenge",
+      desc: "Fix duplicates, typos, mixed formats and impossible values, then prove it with checks." },
   ]},
-  { name: "Models", color: "var(--tab-green)", blurb: "Training, tuning and judging models.", sheets: [
+  { n: 5, name: "Machine learning", color: "var(--tab-green)", time: "6 to 8 weeks",
+    goal: "Train, tune, evaluate and explain models for tables, clusters and time series.",
+    ready: [
+      "Take a tabular problem from raw data to a tuned, saved model with a written result",
+      "Choose a metric before training and justify it to a non-technical person",
+      "Compare a model against a simple baseline using cross-validation",
+      "Explain why a model made a prediction, and where it fails",
+    ],
+    deeper: [
+      { label: "An Introduction to Statistical Learning (free, Python edition)", url: "https://www.statlearning.com/" },
+      { label: "Google Machine Learning Crash Course", url: "https://developers.google.com/machine-learning/crash-course" },
+      { label: "scikit-learn user guide", url: "https://scikit-learn.org/stable/user_guide.html" },
+    ],
+    sheets: [
+    { id: "workflow", label: "ML Project Workflow", file: "cheatsheets/16_ml_workflow.md",
+      desc: "From framing a problem to a saved model, with a leakage checklist." },
     { id: "sklearn", label: "Scikit-learn", file: "cheatsheets/03_scikit_learn.md",
       desc: "Estimators, pipelines, cross-validation, tuning, clustering." },
     { id: "evaluation", label: "Model Evaluation", file: "cheatsheets/07_model_evaluation.md",
       desc: "Metrics, thresholds, calibration, comparison and SHAP." },
     { id: "boosting", label: "XGBoost / LightGBM / CatBoost", file: "cheatsheets/12_xgboost_lightgbm_catboost.md",
       desc: "Early stopping, categoricals, tuning order, importance." },
-    { id: "timeseries", label: "Time Series", file: "cheatsheets/14_time_series.md", isNew: true,
+    { id: "unsupervised", label: "Unsupervised Learning", file: "cheatsheets/20_unsupervised_learning.md",
+      desc: "Clustering, choosing k, segments, PCA and anomaly detection." },
+    { id: "timeseries", label: "Time Series", file: "cheatsheets/14_time_series.md",
       desc: "Resampling, decomposition, ARIMA, Holt-Winters, ML forecasts." },
-    { id: "nlp", label: "NLP & Text", file: "cheatsheets/15_nlp_text.md", isNew: true,
-      desc: "TF-IDF pipelines, similarity, topics, embeddings, transformers." },
+    { id: "churn", label: "Customer Churn Model", file: "projects/p05_churn_model.md", kind: "project",
+      desc: "Predict which customers will leave, choose a threshold by cost, and explain the model." },
+    { id: "segments", label: "Customer Segmentation", file: "projects/p06_segmentation.md", kind: "challenge",
+      desc: "Group customers by behaviour and turn the clusters into named segments." },
+    { id: "forecast", label: "Demand Forecasting", file: "projects/p07_forecasting.md", kind: "challenge",
+      desc: "Forecast daily sales 4 weeks ahead and beat a seasonal baseline." },
   ]},
-  { name: "Deep learning", color: "var(--tab-purple)", blurb: "Neural networks in both major frameworks.", sheets: [
+  { n: 6, name: "Deep learning", color: "var(--tab-red)", time: "6 to 8 weeks",
+    goal: "Build neural networks for images, text and language models.",
+    ready: [
+      "Write a PyTorch training loop with validation and early stopping from memory",
+      "Diagnose overfitting from learning curves and fix it",
+      "Fine-tune a pretrained model instead of training from scratch",
+      "Build a retrieval system and measure whether it finds the right documents",
+    ],
+    deeper: [
+      { label: "fast.ai: Practical Deep Learning for Coders", url: "https://course.fast.ai/" },
+      { label: "Karpathy: Neural Networks, Zero to Hero", url: "https://karpathy.ai/zero-to-hero.html" },
+      { label: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course" },
+      { label: "Dive into Deep Learning", url: "https://d2l.ai/" },
+    ],
+    sheets: [
+    { id: "pytorch", label: "PyTorch", file: "cheatsheets/13_pytorch.md",
+      desc: "Tensors, autograd, the training loop, DataLoaders, saving." },
     { id: "keras", label: "Keras", file: "cheatsheets/08_deep_learning_keras.md",
       desc: "Keras 3 models, callbacks, CNNs, sequences, transfer learning." },
-    { id: "pytorch", label: "PyTorch", file: "cheatsheets/13_pytorch.md", isNew: true,
-      desc: "Tensors, autograd, the training loop, DataLoaders, saving." },
+    { id: "vision", label: "Computer Vision", file: "cheatsheets/21_computer_vision.md",
+      desc: "Image tensors, augmentation, CNNs, transfer learning, detection." },
+    { id: "nlp", label: "NLP & Text", file: "cheatsheets/15_nlp_text.md",
+      desc: "TF-IDF pipelines, similarity, topics, embeddings, transformers." },
+    { id: "llms", label: "LLMs & RAG", file: "cheatsheets/22_llms_and_rag.md",
+      desc: "Calling models, prompts, structured output, retrieval and evaluation." },
+    { id: "digits", label: "Handwritten Digit Classifier", file: "projects/p08_digit_classifier.md", kind: "project",
+      desc: "Train a CNN in PyTorch, study its mistakes and beat a classic baseline." },
+    { id: "tickets", label: "Support Ticket Router", file: "projects/p09_ticket_router.md", kind: "challenge",
+      desc: "Send each support ticket to the right team and flag the urgent ones." },
+    { id: "askdocs", label: "Ask the Cheat Sheets", file: "projects/p10_ask_the_sheets.md", kind: "challenge",
+      desc: "Build a search and RAG system over Pocket ML itself, and measure how well it retrieves." },
+  ]},
+  { n: 7, name: "Production", color: "var(--tab-brown)", time: "3 to 4 weeks",
+    goal: "Ship a model as a service, track experiments, and keep it healthy.",
+    ready: [
+      "Serve a model behind an API with input validation and tests",
+      "Package it in Docker and explain every line of the Dockerfile",
+      "Track experiments so you can say which data and settings produced a model",
+      "Detect when live data drifts away from the training data",
+    ],
+    deeper: [
+      { label: "Made With ML: MLOps course", url: "https://madewithml.com/courses/mlops/" },
+      { label: "MLOps Zoomcamp", url: "https://github.com/DataTalksClub/mlops-zoomcamp" },
+      { label: "FastAPI tutorial", url: "https://fastapi.tiangolo.com/tutorial/" },
+    ],
+    sheets: [
+    { id: "mlops", label: "Deploying Models & MLOps", file: "cheatsheets/24_deploying_models_mlops.md",
+      desc: "FastAPI, Docker, MLflow, data validation, testing and drift." },
+    { id: "ship", label: "Ship the Churn Model", file: "projects/p11_ship_the_model.md", kind: "project",
+      desc: "Turn the churn model into a tested API with batch scoring, a Dockerfile and a drift report." },
+  ]},
+  { n: 8, name: "Getting hired", color: "var(--tab-pink)", time: "4 weeks, then ongoing",
+    goal: "Turn your projects into a portfolio and prepare for each round of an ML interview.",
+    ready: [
+      "Have three projects on GitHub, each with a README that states the problem, result and limits",
+      "Solve easy and medium pandas and SQL questions in 20 minutes",
+      "Explain bias and variance, leakage, regularisation and metric choice without notes",
+      "Talk through an ML system design from problem to monitoring",
+    ],
+    deeper: [
+      { label: "Introduction to ML Interviews (free book)", url: "https://huyenchip.com/ml-interviews-book/" },
+      { label: "LeetCode SQL 50", url: "https://leetcode.com/studyplan/top-sql-50/" },
+      { label: "Kaggle competitions", url: "https://www.kaggle.com/competitions" },
+    ],
+    sheets: [
+    { id: "interviews", label: "ML Interview Prep", file: "cheatsheets/25_ml_interview_prep.md", isNew: true,
+      desc: "Coding and SQL questions with solutions, ML and stats answers, system design, portfolio." },
   ]},
 ];
 
 const SHEETS = GROUPS.flatMap(g => g.sheets.map(s => ({ ...s, group: g })));
 const byId = Object.fromEntries(SHEETS.map(s => [s.id, s]));
+const KIND = { project: "Project", challenge: "Challenge" };
+const kindBadge = s => s.kind ? `<span class="kind kind-${s.kind}">${KIND[s.kind]}</span>` : (s.isNew ? '<span class="nav-new">new</span>' : "");
+const N_SHEETS = SHEETS.filter(s => !s.kind).length, N_PROJECTS = SHEETS.length - N_SHEETS;
 const $ = sel => document.querySelector(sel);
 const view = $("#view");
 const cache = new Map();
@@ -529,12 +790,31 @@ $("#theme-btn").addEventListener("click", () => {
   applyTheme(next); store.set("theme", next);
 });
 
+/* ── Progress: sheets the reader has finished (kept in this browser only) ── */
+const progress = {
+  key: "pocketml-done",
+  get() {
+    try { return new Set(JSON.parse(localStorage.getItem(this.key) || "[]").filter(id => byId[id])); }
+    catch { return new Set(); }
+  },
+  set(ids) { try { localStorage.setItem(this.key, JSON.stringify([...ids])); } catch { /* storage unavailable */ } },
+  toggle(id) {
+    const ids = this.get();
+    if (ids.has(id)) ids.delete(id); else ids.add(id);
+    this.set(ids);
+    return ids.has(id);
+  },
+};
+const nextUnfinished = () => { const d = progress.get(); return SHEETS.find(s => !d.has(s.id)); };
+
 /* ── Sidebar ── */
 function buildSidebar() {
-  $("#sidebar").innerHTML = GROUPS.map(g => `
+  const done = progress.get();
+  $("#sidebar").innerHTML = `<a class="nav-home" href="#/">Learning path<span class="nav-count">${done.size}/${SHEETS.length}</span></a>` +
+    GROUPS.map(g => `
     <section class="nav-group" style="--c:${g.color}">
-      <h2><span class="swatch" aria-hidden="true"></span>${g.name}</h2>
-      ${g.sheets.map(s => `<a href="#/${s.id}" data-id="${s.id}">${s.label}${s.isNew ? '<span class="nav-new">new</span>' : ""}</a>`).join("")}
+      <h2><span class="stage-num" aria-hidden="true">${g.n}</span>${g.name}</h2>
+      ${g.sheets.map(s => `<a href="#/${s.id}" data-id="${s.id}"${done.has(s.id) ? ' class="is-done"' : ""}>${s.label}${kindBadge(s)}${done.has(s.id) ? '<span class="tick" aria-label="done">✓</span>' : ""}</a>`).join("")}
     </section>`).join("");
 }
 function markCurrent(id) {
@@ -550,34 +830,88 @@ $("#menu-btn").addEventListener("click", () => {
 $("#scrim").addEventListener("click", closeNav);
 $("#sidebar").addEventListener("click", e => { if (e.target.closest("a")) closeNav(); });
 
-/* ── Home ── */
-const SUGGESTIONS = ["groupby", "train_test_split", "early stopping", "confusion matrix", "window functions", "DataLoader"];
+/* ── Home: the learning path ── */
+const SUGGESTIONS = ["groupby", "train_test_split", "gradient descent", "confusion matrix", "FastAPI"];
 function renderHome() {
   document.title = "Pocket ML: Python ML cheat sheets";
   markCurrent(null);
+  const done = progress.get();
+  const next = nextUnfinished();
+  const pct = Math.round((done.size / SHEETS.length) * 100);
+  const cta = done.size === 0
+    ? `<a class="cta" href="#/${next.id}">Start with ${next.label}</a>`
+    : next ? `<a class="cta" href="#/${next.id}">Continue: ${next.label}</a>`
+           : `<span class="cta done-all" title="﹏𓊝﹏ rush says well done">You've finished everything</span>`;
+
   view.innerHTML = `
     <div class="page home">
       <section class="hero">
         <h1>Python ML cheat sheets that actually run</h1>
-        <p>Sixteen cheat sheets, from NumPy and pandas to PyTorch. Every code block runs as written and gets re-tested each week on the newest library versions, so you can paste it straight into a notebook.</p>
+        <p>${N_SHEETS} cheat sheets and ${N_PROJECTS} hands-on projects that take you from your first line of Python to a deployed model. Every code block is explained step by step, every sheet ends with exercises, and the code is re-tested each week on the newest library versions.</p>
         <button class="repl" id="hero-search" aria-label="Search all sheets">
           <span class="prompt">&gt;&gt;&gt;</span><span class="typed">search("how do I …")</span><span class="caret" aria-hidden="true"></span>
         </button>
-        <div class="hero-hints"><span>Try</span>${SUGGESTIONS.map(s => `<button data-q="${s}">${s}</button>`).join("")}</div>
+        <div class="hero-hints"><span>Try</span>${SUGGESTIONS.map(q => `<button data-q="${q}">${q}</button>`).join("")}</div>
       </section>
-      <div class="shelf">
-        ${GROUPS.map(g => `
-          <section class="shelf-group" style="--c:${g.color}">
-            <div><h2><span class="swatch" aria-hidden="true"></span>${g.name}</h2><p>${g.blurb}</p></div>
-            <div class="shelf-list">
-              ${g.sheets.map(s => `<a href="#/${s.id}"><strong>${s.label}${s.isNew ? '<span class="nav-new">new</span>' : ""}</strong><span class="desc">${s.desc}</span></a>`).join("")}
+
+      <section class="progress-card" aria-label="Your progress">
+        <div class="progress-text">
+          <strong>${done.size} of ${SHEETS.length} sheets and projects done</strong>
+          <span>${done.size === 0 ? "New to ML? Follow the path from stage 1, at about 10 hours a week. Already experienced? Jump to any sheet." : "Your progress is saved in this browser."}</span>
+        </div>
+        ${cta}
+        <div class="bar" role="progressbar" aria-label="Sheets and projects completed" aria-valuemin="0" aria-valuemax="${SHEETS.length}" aria-valuenow="${done.size}"><span style="width:${pct}%"></span></div>
+      </section>
+
+      <h2 class="path-title" id="path">The learning path</h2>
+      <ol class="path">
+        ${GROUPS.map(g => {
+          const n = g.sheets.filter(s => done.has(s.id)).length;
+          const complete = n === g.sheets.length;
+          return `
+          <li class="stage${complete ? " complete" : ""}" style="--c:${g.color}">
+            <div class="stage-rail" aria-hidden="true"><span class="stage-dot">${complete ? "✓" : g.n}</span></div>
+            <div class="stage-body">
+              <div class="stage-head">
+                <h3><span class="visually-hidden">Stage ${g.n}: </span>${g.name}</h3>
+                <span class="stage-count">${n} of ${g.sheets.length} done</span>
+              </div>
+              <p class="stage-goal">${g.goal} <span class="stage-time">About ${g.time}.</span></p>
+              <ul class="stage-sheets">
+                ${g.sheets.map(s => `
+                  <li${s.kind ? ` class="is-${s.kind}"` : ""}>
+                    <input type="checkbox" id="done-${s.id}" data-id="${s.id}" ${done.has(s.id) ? "checked" : ""} aria-label="Mark ${s.label} as done" />
+                    <a href="#/${s.id}"><strong>${s.label}${kindBadge(s)}</strong><span class="desc">${s.desc}</span></a>
+                  </li>`).join("")}
+              </ul>
+              <details class="stage-more">
+                <summary>Ready to move on? Check yourself, or go deeper</summary>
+                <div class="stage-more-body">
+                  <div>
+                    <h4>You're ready for the next stage when you can</h4>
+                    <ul class="ready">${g.ready.map(r => `<li>${r}</li>`).join("")}</ul>
+                  </div>
+                  <div>
+                    <h4>Free courses to go deeper</h4>
+                    <ul class="deeper">${g.deeper.map(d => `<li><a href="${d.url}" target="_blank" rel="noopener">${d.label}</a></li>`).join("")}</ul>
+                  </div>
+                </div>
+              </details>
             </div>
-          </section>`).join("")}
-      </div>
-      <p class="home-note">New to ML? Start with the <a href="#/workflow">ML Project Workflow</a>, then follow the groups from top to bottom.</p>
+          </li>`;
+        }).join("")}
+      </ol>
     </div>`;
   $("#hero-search").addEventListener("click", () => openSearch());
   view.querySelectorAll(".hero-hints button").forEach(b => b.addEventListener("click", () => openSearch(b.dataset.q)));
+  view.querySelectorAll(".stage-sheets input").forEach(box => box.addEventListener("change", () => {
+    progress.toggle(box.dataset.id);
+    const y = window.scrollY;
+    buildSidebar();
+    renderHome();
+    window.scrollTo(0, y);
+    document.getElementById(box.id)?.focus();
+  }));
   window.scrollTo(0, 0);
 }
 
@@ -590,18 +924,24 @@ function renderSheet(sheet, section) {
 
   loadSheet(sheet).then(md => {
     if (currentId() !== sheet.id) return;   // user navigated away meanwhile
-    const html = marked.parse(md.replace(/<!--\s*norun\s*-->\s*\n/g, "<p class=\"norun-note\">Needs a download, a GPU or your own files, so this one isn't run in the tests.</p>\n\n"));
+    const html = marked.parse(md.replace(/<!--\s*norun\s*-->\s*\n/g, "<p class=\"norun-note\">Needs an API key, a download, a GPU, a server or your own files, so the tests skip this one.</p>\n\n"));
     const idx = SHEETS.indexOf(sheet);
+    const noun = sheet.kind ? "project" : "sheet";
+    const doneText = d => d ? "✓ Done. Mark as not done" : `Mark this ${noun} as done`;
     const prev = SHEETS[idx - 1], next = SHEETS[idx + 1];
 
     view.innerHTML = `
       <div class="page">
         <article id="article">
-          <p class="crumb" style="--c:${sheet.group.color}"><span class="swatch" aria-hidden="true"></span>${sheet.group.name}</p>
+          <p class="crumb" style="--c:${sheet.group.color}"><span class="stage-num" aria-hidden="true">${sheet.group.n}</span>Stage ${sheet.group.n}: ${sheet.group.name}${sheet.kind ? ` <span class="kind kind-${sheet.kind}">${KIND[sheet.kind]}</span>` : ""}</p>
           ${html}
-          <p class="tested">Every block on this page without a note runs top to bottom in CI with deprecation warnings treated as errors.
+          <p class="tested">Every block on this page without a note, solutions included, runs top to bottom in CI with deprecation warnings treated as errors.
             Spotted a problem? <a href="https://github.com/404rush/pocket-ml/issues/new?title=${encodeURIComponent(sheet.label + ": ")}">Open an issue</a>.</p>
-          <nav class="pager" aria-label="Previous and next sheet">
+          <div class="done-row">
+            <button type="button" class="done-btn" id="done-btn" aria-pressed="${progress.get().has(sheet.id)}">${doneText(progress.get().has(sheet.id))}</button>
+            <span class="done-hint">${idx + 1} of ${SHEETS.length} on the learning path</span>
+          </div>
+          <nav class="pager" aria-label="Previous and next on the learning path">
             ${prev ? `<a class="prev" href="#/${prev.id}"><small>Previous</small>${prev.label}</a>` : "<span></span>"}
             ${next ? `<a class="next" href="#/${next.id}"><small>Next</small>${next.label}</a>` : ""}
           </nav>
@@ -610,6 +950,12 @@ function renderSheet(sheet, section) {
           <button class="print-btn" onclick="window.print()">Print this sheet</button></aside>
       </div>`;
     enhance(sheet);
+    $("#done-btn").addEventListener("click", e => {
+      const isDone = progress.toggle(sheet.id);
+      e.currentTarget.setAttribute("aria-pressed", String(isDone));
+      e.currentTarget.textContent = doneText(isDone);
+      buildSidebar(); markCurrent(sheet.id);
+    });
     if (section && document.getElementById(section)) document.getElementById(section).scrollIntoView();
     else window.scrollTo(0, 0);
   }).catch(err => {
@@ -649,6 +995,28 @@ function enhance(sheet) {
     pre.replaceWith(wrap);
     wrap.appendChild(pre);
     wrap.querySelector(".copy").addEventListener("click", e => copyCode(e.currentTarget, code.textContent));
+    if (/^# Check your answer/.test(code.textContent)) {
+      wrap.classList.add("check");
+      const lab = wrap.querySelector(".lang"); lab.textContent = "check your answer"; lab.dataset.lang = "check";
+    }
+  });
+  article.querySelectorAll("details").forEach(d => {
+    const sum = d.querySelector("summary");
+    if (sum && /^(Solution|Answer|Hint)/.test(sum.textContent.trim())) d.classList.add("reveal");
+  });
+
+  // "How it works" walkthroughs: attach each one to the code block above it
+  article.querySelectorAll("p").forEach(p => {
+    if (p.textContent.trim() !== "How it works" || !p.querySelector("strong")) return;
+    const list = p.nextElementSibling;
+    if (!list || !/^(UL|OL)$/.test(list.tagName)) return;
+    const box = document.createElement("section");
+    box.className = "walk";
+    box.setAttribute("aria-label", "How it works");
+    box.innerHTML = `<h4 class="walk-title">How it works</h4>`;
+    p.replaceWith(box);
+    box.appendChild(list);
+    if (box.previousElementSibling?.classList.contains("code")) box.previousElementSibling.classList.add("has-walk");
   });
 
   // Tables scroll sideways on small screens
@@ -791,7 +1159,7 @@ function renderResults() {
   if (!q) {
     results.innerHTML = SHEETS.map((s, i) => `<li role="option" id="opt-${i}" aria-selected="${i === 0}"><a href="#/${s.id}"><span class="where"><span class="swatch" style="--c:${s.group.color}"></span>${s.group.name}</span><span class="title">${s.label}</span></a></li>`).join("");
     lastResults = SHEETS.map(s => ({ href: "#/" + s.id }));
-    selected = 0; $("#search-count").textContent = SHEETS.length + " sheets"; return;
+    selected = 0; $("#search-count").textContent = `${N_SHEETS} sheets, ${N_PROJECTS} projects`; return;
   }
   const found = search(q);
   lastResults = found.map(({ entry }) => ({ href: `#/${entry.sheet.id}${entry.slug ? "/" + entry.slug : ""}` }));
@@ -829,7 +1197,9 @@ function go(href) {
 }
 $("#search-trigger").addEventListener("click", () => openSearch());
 document.addEventListener("keydown", e => {
-  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  const el = document.activeElement;
+  const typing = /^(TEXTAREA|SELECT)$/.test(el?.tagName) || el?.isContentEditable ||
+    (el?.tagName === "INPUT" && !/^(checkbox|radio|button|submit)$/.test(el.type));
   if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
     e.preventDefault(); openSearch();
   }

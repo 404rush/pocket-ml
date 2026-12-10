@@ -2,3 +2,4 @@
 tensorflow>=2.16
 keras>=3.0
 torch>=2.4
+torchvision>=0.19
