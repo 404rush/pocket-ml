@@ -36,7 +36,7 @@ jobs:
             requirements.txt
             requirements-dl.txt
 
-      - uses: actions/setup-java@v4      # Spark, for the big data sheet
+      - uses: actions/setup-java@v6      # Spark, for the big data sheet
         with:
           distribution: temurin
           java-version: "17"
