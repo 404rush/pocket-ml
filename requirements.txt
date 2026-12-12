@@ -1,7 +1,7 @@
 # Libraries used by the cheat sheets (and by tests/run_sheets.py).
 # The website itself needs nothing: it is a single static index.html.
 numpy>=2.0
-pandas>=2.2
+pandas>=3.1.2
 scikit-learn>=1.9.1
 scipy>=1.18.1
 statsmodels>=0.15
