@@ -23,7 +23,7 @@ polars>=2.2.0
 duckdb>=1.1
 pyspark>=4.0
 # LLMs & RAG sheet
-faiss-cpu>=1.8
+faiss-cpu>=1.16.1
 # Deploying models & MLOps sheet
 mlflow>=3.0
 fastapi>=0.115
