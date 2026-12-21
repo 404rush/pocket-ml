@@ -96,16 +96,16 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-def build_model(C=1.0):
+def build_model(alpha=1.0):
     pre = ColumnTransformer([("num", StandardScaler(), NUM),
                              ("cat", OneHotEncoder(handle_unknown="ignore"), CAT)])
-    return make_pipeline(pre, LogisticRegression(C=C, max_iter=2000))
+    return make_pipeline(pre, LogisticRegression(alpha=alpha, max_iter=2000))
 
-def train(df, out_dir, version, C=1.0, threshold=0.32, seed=0):
+def train(df, out_dir, version, alpha=1.0, threshold=0.32, seed=0):
     X = customer_schema.validate(df[FEATURES])
     y = df["churned"]
     X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=seed)
-    model = build_model(C).fit(X_tr, y_tr)
+    model = build_model(alpha).fit(X_tr, y_tr)
     p = model.predict_proba(X_te)[:, 1]
     metrics = {"pr_auc": average_precision_score(y_te, p), "roc_auc": roc_auc_score(y_te, p),
                "churn_rate": float(y_te.mean())}
@@ -113,14 +113,14 @@ def train(df, out_dir, version, C=1.0, threshold=0.32, seed=0):
     out = Path(out_dir) / version
     out.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, out / "model.joblib")
-    meta = {"version": version, "features": FEATURES, "threshold": threshold, "C": C,
+    meta = {"version": version, "features": FEATURES, "threshold": threshold, "alpha": alpha,
             "metrics": {k: round(v, 4) for k, v in metrics.items()}, "sklearn": sklearn.__version__,
             "train_rows": len(X_tr), "reference": X_tr.describe(include="all").to_dict()}
     (out / "model.json").write_text(json.dumps(meta, indent=2, default=str))
     X_tr.to_parquet(out / "reference.parquet")             # kept for drift checks
 
     with mlflow.start_run(run_name=version):
-        mlflow.log_params({"C": C, "threshold": threshold, "rows": len(X_tr)})
+        mlflow.log_params({"alpha": alpha, "threshold": threshold, "rows": len(X_tr)})
         mlflow.log_metrics(metrics)
         mlflow.log_artifact(str(out / "model.json"))
     return out, metrics

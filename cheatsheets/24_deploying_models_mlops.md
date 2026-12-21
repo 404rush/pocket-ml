@@ -87,17 +87,17 @@ import mlflow
 mlflow.set_tracking_uri("sqlite:///mlflow.db")        # local file; a tracking server in a team
 mlflow.set_experiment("churn")
 
-for C in [0.01, 0.1, 1.0]:
-    with mlflow.start_run(run_name=f"logreg_C={C}"):
-        candidate = make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=1000))
+for alpha in [100.0, 10.0, 1.0]:
+    with mlflow.start_run(run_name=f"logreg_alpha={alpha}"):
+        candidate = make_pipeline(StandardScaler(), LogisticRegression(alpha=alpha, max_iter=1000))
         candidate.fit(train[FEATURES], train["churned"])
         auc = roc_auc_score(test["churned"], candidate.predict_proba(test[FEATURES])[:, 1])
-        mlflow.log_param("C", C)
+        mlflow.log_param("alpha", alpha)
         mlflow.log_metric("test_roc_auc", auc)
         mlflow.set_tag("features", ",".join(FEATURES))
 
 runs = mlflow.search_runs(experiment_names=["churn"], order_by=["metrics.test_roc_auc DESC"])
-runs[["tags.mlflow.runName", "params.C", "metrics.test_roc_auc"]].head(3)
+runs[["tags.mlflow.runName", "params.alpha", "metrics.test_roc_auc"]].head(3)
 ```
 
 **How it works**

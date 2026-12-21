@@ -159,7 +159,7 @@ X_tr, X_te, y_tr, y_te = train_test_split(reviews["text"], reviews["label"],
                                           test_size=0.25, stratify=reviews["label"], random_state=0)
 
 clf = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=2),
-                    LogisticRegression(C=4, max_iter=1000))
+                    LogisticRegression(alpha=0.25, max_iter=1000))
 clf.fit(X_tr, y_tr)
 print(classification_report(y_te, clf.predict(X_te), digits=3))
 clf.predict(["the battery died, so disappointed", "love the camera"])
@@ -172,7 +172,7 @@ cross_val_score(make_pipeline(TfidfVectorizer(), LinearSVC()), reviews["text"], 
 **How it works**
 
 - The split is stratified so both classes appear in the same proportions in train and test.
-- The pipeline joins TF-IDF and logistic regression, so the vocabulary is learned only from the training texts. `C=4` means weaker regularisation, a common choice for text.
+- The pipeline joins TF-IDF and logistic regression, so the vocabulary is learned only from the training texts. `alpha=0.25` means weaker regularisation than the default of 1, a common choice for text.
 - `predict` and `predict_proba` work on raw strings because the vectorizer is inside the pipeline.
 - `ComplementNB` (naive Bayes tuned for text) and `LinearSVC` are fast alternatives, compared here with 5-fold cross-validation.
 
