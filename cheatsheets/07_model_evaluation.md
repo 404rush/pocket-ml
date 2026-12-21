@@ -337,7 +337,7 @@ A model is calibrated when "70% probability" really means 70% of those cases are
 ```python
 from sklearn.calibration import CalibrationDisplay, CalibratedClassifierCV
 
-CalibrationDisplay.from_predictions(y_test, y_prob, n_bins=10, name="Random forest")
+CalibrationDisplay.from_predictions(y_test, y_prob, n_bins=10, strategy="uniform", name="Random forest")
 
 calibrated = CalibratedClassifierCV(
     RandomForestClassifier(n_estimators=200, random_state=42),

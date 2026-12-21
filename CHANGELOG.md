@@ -4,7 +4,12 @@ All notable changes to Pocket ML. Dates are in YYYY-MM-DD format.
 
 ## Unreleased
 
-Nothing yet.
+### Fixed
+
+- scikit-learn 1.10 deprecated `C` on `LogisticRegression` in favour of `alpha` (`alpha = 1 / C`), which failed seven sheets and projects. Every logistic regression now uses `alpha`, including the grid searches (`logisticregression__alpha`), the MLflow example and the churn service; the explanations describe `alpha` (larger means stronger regularisation).
+- The L1 feature-selection example no longer sets the deprecated `liblinear` solver.
+- `CalibrationDisplay` sets `strategy="uniform"` explicitly, because its default changes in scikit-learn 1.12.
+- `requirements.txt` now asks for `scikit-learn>=1.10`.
 
 ## 2.2.0 (2026-12-10)
 

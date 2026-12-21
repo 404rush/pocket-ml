@@ -154,7 +154,7 @@ from scipy.stats import loguniform
 
 search = RandomizedSearchCV(
     make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000)),
-    {"logisticregression__C": loguniform(1e-3, 1e2)},
+    {"logisticregression__alpha": loguniform(1e-2, 1e3)},
     n_iter=25, cv=cv, scoring=metric, random_state=42, n_jobs=-1,
 )
 search.fit(X_train, y_train)
@@ -164,7 +164,7 @@ best_model = search.best_estimator_
 
 **How it works**
 
-- Tuning only the strength of regularisation (`C`) for the best model family. `loguniform(1e-3, 1e2)` samples values spread evenly across orders of magnitude.
+- Tuning only the strength of regularisation (`alpha`) for the best model family. `loguniform(1e-2, 1e3)` samples values spread evenly across orders of magnitude.
 - `RandomizedSearchCV` tries 25 values with the same folds and metric, and `best_estimator_` is the pipeline refitted on all training data with the best setting.
 
 If tuning gains are smaller than the CV standard deviation, they are probably noise. Prefer better features over more tuning.

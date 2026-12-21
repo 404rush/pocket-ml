@@ -52,7 +52,7 @@ model.predict_proba(X[:5])       # class probabilities (most classifiers)
 model.decision_function(X[:5])   # raw scores (linear models, SVMs)
 model.score(X, y)                # accuracy for classifiers, R² for regressors
 model.get_params()               # hyperparameters
-model.set_params(C=0.5)
+model.set_params(alpha=2.0)
 model.classes_, model.coef_, model.intercept_   # learned attributes end with "_"
 
 # Transformers: fit learns, transform applies
@@ -127,7 +127,7 @@ from sklearn.naive_bayes import GaussianNB, MultinomialNB
 from sklearn.neural_network import MLPClassifier
 
 classifiers = {
-    "logreg":   LogisticRegression(C=1.0, max_iter=1000),
+    "logreg":   LogisticRegression(alpha=1.0, max_iter=1000),
     "tree":     DecisionTreeClassifier(max_depth=5, min_samples_leaf=10, random_state=42),
     "forest":   RandomForestClassifier(n_estimators=300, n_jobs=-1, random_state=42),
     "extra":    ExtraTreesClassifier(n_estimators=300, n_jobs=-1, random_state=42),
@@ -355,7 +355,7 @@ from scipy.stats import loguniform, randint
 
 grid = GridSearchCV(
     clf,
-    param_grid={"model__C": [0.01, 0.1, 1, 10]},
+    param_grid={"model__alpha": [0.1, 1, 10, 100]},
     cv=5, scoring="roc_auc", n_jobs=-1,
 )
 grid.fit(P_train, c_train)
@@ -381,7 +381,7 @@ rand.best_params_
 
 **How it works**
 
-- `GridSearchCV` tries every value you list, scoring each with cross-validation. Pipeline settings are named `step__parameter`, so `model__C` reaches the `C` of the step called `model`.
+- `GridSearchCV` tries every value you list, scoring each with cross-validation. Pipeline settings are named `step__parameter`, so `model__alpha` reaches the `alpha` of the step called `model`.
 - `best_params_` and `best_score_` report the winner, and `best_estimator_` is already refitted on all the training data, ready to use. `cv_results_` holds every result for comparison.
 - `RandomizedSearchCV` samples settings from distributions instead of trying all combinations. `loguniform(0.01, 0.3)` spreads samples evenly across orders of magnitude, the right way to search learning rates.
 - With many settings, random search finds good values in far fewer tries than a grid.
@@ -407,7 +407,7 @@ pd.Series(perm.importances_mean, index=X.columns).sort_values(ascending=False)
 
 SelectKBest(f_classif, k=5).fit(X_train, y_train).get_feature_names_out()
 RFECV(LogisticRegression(max_iter=1000), cv=5).fit(X_train, y_train).support_
-SelectFromModel(LogisticRegression(l1_ratio=1.0, solver="liblinear", C=0.1)).fit(X_train, y_train).get_feature_names_out()
+SelectFromModel(LogisticRegression(l1_ratio=1.0, alpha=10.0)).fit(X_train, y_train).get_feature_names_out()
 ```
 
 **How it works**
@@ -586,7 +586,7 @@ print("✓ Correct")
 
 ### 3. Tune the regularisation
 
-Use `GridSearchCV` with 5 folds to tune `C` in `[0.01, 0.1, 1, 10]` for the scaled logistic regression. Store the fitted search as `search` and its best `C` in `best_C`.
+Use `GridSearchCV` with 5 folds to tune `alpha` in `[0.1, 1, 10, 100]` for the scaled logistic regression. Store the fitted search as `search` and its best `alpha` in `best_alpha`.
 
 <details>
 <summary>Solution</summary>
@@ -595,23 +595,23 @@ Use `GridSearchCV` with 5 folds to tune `C` in `[0.01, 0.1, 1, 10]` for the scal
 from sklearn.model_selection import GridSearchCV
 
 pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
-search = GridSearchCV(pipe, {"logisticregression__C": [0.01, 0.1, 1, 10]}, cv=5, scoring="accuracy")
+search = GridSearchCV(pipe, {"logisticregression__alpha": [0.1, 1, 10, 100]}, cv=5, scoring="accuracy")
 search.fit(wX_tr, wy_tr)
-best_C = search.best_params_["logisticregression__C"]
-best_C, round(search.best_score_, 3), round(search.score(wX_te, wy_te), 3)
+best_alpha = search.best_params_["logisticregression__alpha"]
+best_alpha, round(search.best_score_, 3), round(search.score(wX_te, wy_te), 3)
 ```
 
 **How it works**
 
-- Pipeline parameters are named `<step>__<parameter>`. `make_pipeline` names each step after its class in lower case, hence `logisticregression__C`.
-- `C` is the inverse of regularisation strength: small values keep the weights small (simpler model), large values let the model fit the training data harder.
-- After the search, `search` is refitted on the whole training set with the best `C`, so you can score or predict with it directly.
+- Pipeline parameters are named `<step>__<parameter>`. `make_pipeline` names each step after its class in lower case, hence `logisticregression__alpha`.
+- `alpha` is the regularisation strength: large values keep the weights small (simpler model), small values let the model fit the training data harder. Since scikit-learn 1.10 it replaces the old `C`, with `alpha = 1 / C`.
+- After the search, `search` is refitted on the whole training set with the best `alpha`, so you can score or predict with it directly.
 
 </details>
 
 ```python
 # Check your answer
-assert best_C in [0.01, 0.1, 1, 10]
+assert best_alpha in [0.1, 1, 10, 100]
 assert np.isclose(search.best_score_, search.cv_results_["mean_test_score"].max())
 assert search.score(wX_te, wy_te) > 0.9
 print("✓ Correct")

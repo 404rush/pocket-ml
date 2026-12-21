@@ -181,7 +181,7 @@ python tests/run_sheets.py p05      # only the churn project
 
 Some blocks need an API key, a model download, a GPU, a server or your own files. They're marked `<!-- norun -->` in the Markdown, shown with a note on the site, and skipped by the test.
 
-Last full run: Python 3.13, NumPy 2.5, pandas 3.1, scikit-learn 1.9, SciPy 1.18, statsmodels 0.15, Matplotlib 3.11, seaborn 0.13, XGBoost 3.4, LightGBM 4.7, CatBoost 1.2, SHAP 0.54, Polars 2.2, DuckDB 2.0, PySpark 4.3, FAISS 1.16, MLflow 3.18, FastAPI 0.166, pandera 0.36, Keras 3.16 (TensorFlow 2.22), PyTorch 2.15 and torchvision 0.29.
+Last full run: Python 3.13, NumPy 2.5, pandas 3.1, scikit-learn 1.10, SciPy 1.18, statsmodels 0.15, Matplotlib 3.11, seaborn 0.13, XGBoost 3.5, LightGBM 4.7, CatBoost 1.2, SHAP 0.54, Polars 2.2, DuckDB 2.0, PySpark 4.3, FAISS 1.16, MLflow 3.19, FastAPI 0.166, pandera 0.36, Keras 3.16 (TensorFlow 2.22), PyTorch 2.15 and torchvision 0.29.
 
 ## Project Structure
 

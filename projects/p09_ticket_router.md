@@ -115,7 +115,7 @@ print("✓ Correct")
 
 ## Milestone 2: A Text Classifier
 
-Build `team_model`: a pipeline combining word TF-IDF (1 to 2 word n-grams) and character TF-IDF (`char_wb`, 3 to 5) with a `FeatureUnion`, followed by `LogisticRegression(C=5)`. Fit it on the training set and store its test macro F1 in `model_f1`.
+Build `team_model`: a pipeline combining word TF-IDF (1 to 2 word n-grams) and character TF-IDF (`char_wb`, 3 to 5) with a `FeatureUnion`, followed by `LogisticRegression(alpha=0.2)`. Fit it on the training set and store its test macro F1 in `model_f1`.
 
 <details>
 <summary>Solution</summary>
@@ -130,7 +130,7 @@ team_model = make_pipeline(
         ("words", TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)),
         ("chars", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=3, sublinear_tf=True)),
     ]),
-    LogisticRegression(C=5, max_iter=3000),
+    LogisticRegression(alpha=0.2, max_iter=3000),
 ).fit(train["text"], train["team"])
 team_pred = team_model.predict(test["text"])
 model_f1 = f1_score(test["team"], team_pred, average="macro")
@@ -142,7 +142,7 @@ round(rule_f1, 3), round(model_f1, 3)
 
 - Word n-grams capture phrases ("not arrived", "log in"), and character n-grams survive typos. `FeatureUnion` puts both feature sets side by side.
 - `sublinear_tf` uses `1 + log(count)`, so a word repeated five times doesn't count five times as much.
-- `C=5` means weaker regularisation than the default, which suits text: many features, each weak on its own.
+- `alpha=0.2` means weaker regularisation than the default of 1, which suits text: many features, each weak on its own.
 - The per-team report shows where the remaining errors are, usually tickets that mention a second issue.
 
 </details>
@@ -173,7 +173,7 @@ def text_features():
         ("chars", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=3, sublinear_tf=True)),
     ])
 
-urgent_model = make_pipeline(text_features(), LogisticRegression(C=5, class_weight="balanced", max_iter=3000))
+urgent_model = make_pipeline(text_features(), LogisticRegression(alpha=0.2, class_weight="balanced", max_iter=3000))
 cv_prob = cross_val_predict(urgent_model, train["text"], train["urgent"], cv=5, method="predict_proba")[:, 1]
 prec, rec, thr = precision_recall_curve(train["urgent"], cv_prob)
 urgent_threshold = float(thr[rec[:-1] >= 0.9].max())
